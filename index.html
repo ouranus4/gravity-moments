@@ -5,35 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gravity Moments — організація подій під ключ</title>
 <meta name="description" content="Gravity Moments — організація весіль, корпоративів, ювілеїв і приватних подій під ключ. Прямі контакти з артистами, площадками й підрядниками. Київ і вся Україна.">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300;1,400&family=Manrope:wght@200;300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500;0,400;0,500&family=Manrope:wght@200;300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f6f4ef;
+  --paper:#f5f7fd;
   --ink:#0b1026;
   --ink-2:#39447a;
   --muted:#838cb0;
   --line:rgba(11,16,38,.14);
-  --blue:#2f47a8;
+  --blue:#4a6ddf;
   --blue-2:#22317a;
-  --blue-3:#d8b06a;
-  --peri:#e8d7af;
-  --rose:#d8b06a;
-  --rose-2:#f0e3c8;
-  --pink:#c2a05c;
-  --sky:#f1ece1;
+  --blue-3:#8099e8;
+  --peri:#c3d1f7;
+  --rose:#e3b7d4;
+  --rose-2:#f0e0ee;
+  --pink:#df7fa6;
+  --sky:#e9eefb;
   --night:#070b1c;
-  --gold:#c2a05c;--gold-2:#f0d9a8;
+  --gold:#c2a05c;
   --line-inv:rgba(255,255,255,.2);
   --seam:40%;
   --pad:clamp(16px,4vw,56px);
   --sans:"Manrope",system-ui,sans-serif;
-  --serif:"Jost",system-ui,sans-serif;
-  --italic:"Jost",system-ui,sans-serif;
+  --serif:"Playfair Display",Georgia,serif;
+  --italic:"Cormorant Garamond",Georgia,serif;
   --script:"Pinyon Script",cursive;
 }
 
@@ -51,15 +48,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- NAV ---------- */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);transition:background .4s,padding .4s}
 .nav.scrolled{background:rgba(247,248,251,.88);backdrop-filter:blur(12px);padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.logo{font-family:var(--serif);font-weight:300;letter-spacing:.07em;text-transform:uppercase;font-size:21px;line-height:1}
+.logo{font-family:var(--serif);font-weight:400;letter-spacing:.01em;font-size:27px;line-height:1}
 .logo small{display:block;font-family:var(--sans);font-weight:500;font-size:8.5px;letter-spacing:.38em;margin-top:6px;text-transform:uppercase;opacity:.75}
-.nav-links{display:flex;gap:clamp(16px,1.9vw,30px);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;white-space:nowrap}
+.nav-links{display:flex;gap:34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 .nav-links a{position:relative}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:currentColor;transition:width .35s}
 .nav-links a:hover::after{width:100%}
 .nav-cta{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:var(--paper);border-radius:2px;padding:13px 22px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:transform .3s}
 .nav-cta:hover{transform:translateY(-2px)}
-.nav-links{margin-left:auto;margin-right:clamp(16px,2vw,30px)}
+.nav-links{margin-left:auto;margin-right:34px}
 .nav:not(.scrolled) .logo,.nav:not(.scrolled) .nav-links{color:#fff}
 .nav:not(.scrolled) .logo small{opacity:.8}
 .nav:not(.scrolled) .burger{background:#fff}.nav:not(.scrolled) .burger span{background:var(--ink)}
@@ -70,14 +67,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .menu-open .burger span:nth-child(1){top:21.5px;transform:rotate(45deg)}
 .menu-open .burger span:nth-child(2){top:21.5px;transform:rotate(-45deg)}
 .mobile-menu{position:fixed;inset:0;z-index:40;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);gap:6px;opacity:0;pointer-events:none;transition:opacity .4s}
-.mobile-menu a{font-family:var(--serif);font-size:34px;line-height:1.25;font-weight:300;text-transform:uppercase;letter-spacing:.05em}
+.mobile-menu a{font-family:var(--serif);font-size:44px;line-height:1.2;font-weight:300}
 .menu-open .mobile-menu{opacity:1;pointer-events:auto}
 .menu-open .nav{background:transparent;border-color:transparent;color:var(--paper)}
 .menu-open .burger{background:var(--paper)}
 .menu-open .burger span{background:var(--ink)}
 
 /* ---------- HERO: full-bleed blue smoke, centred headline, founder card ---------- */
-.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;color:#fff;isolation:isolate;background:#0b1026}
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;color:#fff;isolation:isolate;background:#dfe6f8}
 .hero-bg{position:absolute;inset:0;z-index:0;translate:calc(var(--mx,0) * -12px) calc(var(--my,0) * -8px + var(--sp,0) * 140px)}
 .hero-bg picture{display:contents}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:kenburns 22s 1.2s ease-in-out infinite alternate}
@@ -90,10 +87,10 @@ video::-webkit-media-controls{display:none!important}
 @keyframes fadeIn{to{opacity:1}}
 
 .hero-center{position:absolute;z-index:2;left:var(--pad);width:min(820px,60vw);top:48%;translate:0 calc(-50% + var(--sp,0) * -80px);text-align:left;display:flex;flex-direction:column;align-items:flex-start;opacity:calc(1 - var(--sp,0) * 1.4)}
-.hero-eyebrow{display:flex;align-items:center;gap:16px;font-size:11px;font-weight:600;letter-spacing:.36em;text-transform:uppercase;color:#e0c48a;opacity:0;animation:fadeIn 1.2s .5s forwards;text-shadow:0 2px 16px rgba(11,16,38,.45)}
-.hero-eyebrow i{display:block;width:40px;height:1px;background:#e0c48a}
-.hero h1{margin-top:26px;font-family:var(--serif);font-weight:200;font-size:clamp(42px,5.6vw,104px);line-height:1;letter-spacing:.01em;text-shadow:0 6px 50px rgba(11,16,38,.45)}
-.hero h1 em{font-style:italic;color:#e8d7af}
+.hero-eyebrow{display:flex;align-items:center;gap:16px;font-size:11px;font-weight:600;letter-spacing:.36em;text-transform:uppercase;color:#e2eafb;opacity:0;animation:fadeIn 1.2s .5s forwards;text-shadow:0 2px 16px rgba(11,16,38,.45)}
+.hero-eyebrow i{display:block;width:40px;height:1px;background:#e2eafb}
+.hero h1{margin-top:26px;font-family:var(--serif);font-weight:300;font-size:clamp(54px,7.2vw,136px);line-height:.92;letter-spacing:-.02em;text-shadow:0 6px 50px rgba(11,16,38,.45)}
+.hero h1 em{font-style:italic;color:#e4ecfa}
 .line{display:block;overflow:hidden;padding:0 .06em .1em;margin-bottom:-.1em}
 .line>span{display:inline-block;transform:translateY(110%);animation:lineUp 1.5s .35s cubic-bezier(.16,1,.3,1) forwards}
 .line:nth-child(2)>span{animation-delay:.5s}
@@ -113,7 +110,7 @@ video::-webkit-media-controls{display:none!important}
 .founder:hover{background:#fff}
 .founder-img{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none}
 .founder-img img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.founder b{display:block;font-family:var(--serif);font-weight:400;font-size:18px;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+.founder b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.1}
 .founder small{display:block;margin-top:4px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);font-weight:600}
 .hero-foot{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:28px;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#fff;text-shadow:0 2px 14px rgba(11,16,38,.5);opacity:0;animation:fadeIn 1.2s 1.7s forwards;pointer-events:none}
 .scroll-hint{display:flex;align-items:center;gap:14px}
@@ -134,10 +131,9 @@ video::-webkit-media-controls{display:none!important}
 }
 
 /* floating CTA */
-.fab{position:fixed;right:var(--pad);bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:12px;padding:16px 24px;border-radius:2px;background:linear-gradient(135deg,#d8b06a 0%,#f0d9a8 48%,#c2a05c 100%);color:#1a1405;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 18px 40px -14px rgba(194,160,92,.65);transform:translateY(calc(100% + 110px));transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.fab{position:fixed;right:var(--pad);bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:12px;padding:16px 24px;border-radius:2px;background:var(--blue);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 18px 40px -14px rgba(74,109,223,.7);transform:translateY(calc(100% + 110px));transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .fab.on{transform:none}
-.fab-ic{width:19px;height:19px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.btn-ic{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-right:-6px}
+.fab::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
 
 /* booking dialog */
 .dlg{border:0;padding:0;margin:auto;width:min(920px,calc(100% - 32px));max-height:calc(100svh - 32px);background:var(--paper);color:var(--ink);overflow:auto}
@@ -150,7 +146,7 @@ video::-webkit-media-controls{display:none!important}
 .dlg-close{position:absolute;right:18px;top:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:18px;line-height:1;transition:background .3s}
 .dlg-close:hover{background:rgba(0,0,0,.06)}
 .dlg .eyebrow{color:var(--muted)}
-.dlg h3{margin:16px 0 10px;font-family:var(--serif);font-weight:300;font-size:clamp(27px,2.8vw,38px);line-height:1}
+.dlg h3{margin:16px 0 10px;font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.6vw,48px);line-height:1}
 .dlg h3 em{font-style:italic}
 .dlg-sub{font-size:14px;color:var(--ink-2);margin-bottom:24px}
 .dlg-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
@@ -177,9 +173,8 @@ section{position:relative}
 .wrap{padding-left:var(--pad);padding-right:var(--pad)}
 .eyebrow{color:var(--blue);font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:12px}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
-.display{font-family:var(--serif);font-weight:200;font-size:clamp(32px,5.2vw,76px);line-height:1.08;
-  text-transform:uppercase;letter-spacing:.055em}
-.display em{font-style:italic;font-weight:300;text-transform:none;letter-spacing:.005em;color:var(--blue)}
+.display{font-family:var(--sans);font-weight:200;font-size:clamp(44px,7.4vw,112px);line-height:.98;letter-spacing:-.035em}
+.display em{font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-.01em;color:var(--blue)}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .oval{border-radius:999px;overflow:hidden}
@@ -200,7 +195,7 @@ section{position:relative}
 .about-text p:first-child{text-indent:3em}
 .about-small{aspect-ratio:1/1.6;margin-top:clamp(0px,3vw,40px)}
 .about-small img{object-position:50% 22%}
-.principle{margin-top:34px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:18px;line-height:1.45;color:var(--ink)}
+.principle{margin-top:34px;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.3;color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:clamp(60px,8vw,110px)}
 .stat{position:relative;padding:28px 20px 0 0}
 .stat::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--blue);transition:width 1.6s cubic-bezier(.16,1,.3,1) .15s}
@@ -231,13 +226,12 @@ section{position:relative}
 .dark{overflow:hidden;background:var(--paper);padding-top:clamp(120px,16vw,240px);color:var(--paper);isolation:isolate}
 .dark-bg{position:absolute;left:0;right:0;bottom:0;top:clamp(230px,24vw,380px);background:var(--ink);z-index:-1}
 .dark-bg::before{content:"";position:absolute;left:-15%;right:-15%;top:clamp(-220px,-16vw,-110px);height:clamp(440px,40vw,700px);background:var(--ink);border-radius:50%}
-.big-name{font-family:var(--serif);font-weight:200;font-size:clamp(54px,13vw,220px);line-height:.88;letter-spacing:.0em;text-align:center;color:#fff;mix-blend-mode:difference;position:relative;z-index:2;white-space:nowrap}
+.big-name{font-family:var(--serif);font-weight:300;font-size:clamp(72px,17.5vw,300px);line-height:.8;letter-spacing:-.02em;text-align:center;color:#fff;mix-blend-mode:difference;position:relative;z-index:2;white-space:nowrap}
 .big-name .it{font-style:italic;display:block}
 .diff{display:grid;grid-template-columns:1fr minmax(240px,340px) 1fr;gap:clamp(24px,4vw,70px);align-items:center;padding:clamp(20px,3vw,40px) var(--pad) clamp(90px,10vw,150px)}
 .diff-oval{aspect-ratio:1/1.55;margin-top:-6vw;position:relative;z-index:1}
 .diff-oval img{object-position:50% 25%}
-.diff h2{font-family:var(--serif);font-weight:400;font-size:clamp(17px,1.6vw,22px);line-height:1.25;
-  text-transform:uppercase;letter-spacing:.1em;margin-bottom:22px}
+.diff h2{font-weight:300;font-size:clamp(24px,2.4vw,34px);line-height:1.15;letter-spacing:-.02em;margin-bottom:22px}
 .diff p{font-size:14px;line-height:1.7;color:rgba(244,242,238,.72)}
 .diff .tag{display:inline-block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;border:1px solid var(--line-inv);border-radius:30px;padding:7px 14px;margin-bottom:22px;color:var(--paper)}
 .btn{display:inline-flex;align-items:center;gap:18px;padding:18px 26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;transition:.3s}
@@ -251,8 +245,8 @@ section{position:relative}
 .strip-track{display:flex;gap:14px;width:max-content;animation:scroll 60s linear infinite}
 .strip:hover .strip-track{animation-play-state:paused}
 .strip-track figure{width:clamp(200px,22vw,330px);aspect-ratio:3/4.3;overflow:hidden;flex:none}
-.strip-track img{width:100%;height:100%;object-fit:cover;filter:saturate(1.12) contrast(1.05);transition:filter .6s,transform .8s}
-.strip-track figure:hover img{filter:saturate(1.3) contrast(1.08) brightness(1.06);transform:scale(1.04)}
+.strip-track img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s,transform .8s}
+.strip-track figure:hover img{filter:none;transform:scale(1.04)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* ---------- SERVICES ---------- */
@@ -265,7 +259,7 @@ section{position:relative}
 .panel.active{display:grid;animation:fadeUp .6s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}}
 .price-card{position:sticky;top:100px;background:var(--ink);color:var(--paper);padding:clamp(28px,3vw,44px)}
-.price-card h3{font-family:var(--serif);font-weight:300;font-size:clamp(27px,2.6vw,38px);line-height:1;margin-bottom:28px}
+.price-card h3{font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.4vw,50px);line-height:1;margin-bottom:28px}
 .price-card h3 em{font-style:italic}
 .opt{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:18px 0;border-top:1px solid var(--line-inv)}
 .opt b{font-weight:200;font-size:40px;line-height:1;letter-spacing:-.03em;grid-row:span 2;align-self:center}
@@ -282,7 +276,7 @@ section{position:relative}
 .svc-list summary::after{content:"+";font-weight:200;font-size:26px;line-height:1;text-align:right;transition:transform .3s}
 .svc-list details[open] summary::after{transform:rotate(45deg)}
 .svc-list details p{padding:0 30px 24px 66px;font-size:14.5px;color:var(--ink-2);max-width:640px}
-.secret{margin-top:30px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:18px;line-height:1.45}
+.secret{margin-top:30px;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.35}
 
 /* ---------- CITIES & STARS ---------- */
 .cities{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(60px,7vw,110px) 0}
@@ -295,15 +289,15 @@ section{position:relative}
 .cities-note{margin-top:clamp(20px,2.4vw,32px);font-size:14.5px;line-height:1.7;color:var(--ink-2);max-width:32em}
 .cities-map{width:100%}
 .cities-map svg{width:100%;height:auto;display:block;overflow:visible}
-.ua-land{fill:url(#uaFill);fill-opacity:0;stroke:var(--blue);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;stroke-opacity:.55;filter:url(#uaSoft);stroke-dasharray:1000;stroke-dashoffset:1000;
+.ua-land{fill:var(--sky);fill-opacity:0;stroke:var(--blue);stroke-width:2;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;
   transition:stroke-dashoffset 2.3s cubic-bezier(.55,0,.2,1) .1s,fill-opacity 1.4s ease 1s}
 .cities-map.in .ua-land{stroke-dashoffset:0;fill-opacity:1}
 .ua-city circle{fill:var(--blue);r:0;transition:r .55s cubic-bezier(.34,1.6,.64,1) var(--d,0s)}
-.cities-map.in .ua-city circle{r:7.5}
+.cities-map.in .ua-city circle{r:9}
 .ua-city .ua-ring{fill:none;stroke:var(--blue);stroke-width:2;r:9;opacity:0}
 .cities-map.in .ua-city .ua-ring{animation:uaping 3.4s ease-out var(--d,0s) infinite}
 @keyframes uaping{0%{r:9;opacity:.55}70%{r:34;opacity:0}100%{r:34;opacity:0}}
-.ua-city text{fill:var(--ink);font-family:var(--sans);font-size:27px;font-weight:500;letter-spacing:1.8px;text-transform:uppercase;opacity:0;transition:opacity .7s var(--d,0s)}
+.ua-city text{fill:var(--ink);font-family:var(--sans);font-size:30px;font-weight:600;letter-spacing:2.6px;text-transform:uppercase;opacity:0;transition:opacity .7s var(--d,0s)}
 .cities-map.in .ua-city text{opacity:1}
 .ua-city{cursor:default}
 .ua-city:hover circle,.ua-city.hot circle{fill:var(--blue-2)}
@@ -313,10 +307,8 @@ section{position:relative}
 .stars{padding:clamp(70px,8vw,120px) 0 clamp(20px,3vw,40px)}
 .stars-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,54px)}
 .stars-note{max-width:360px;font-size:14px;color:var(--ink-2)}
-.stars-more{margin:clamp(28px,3vw,44px) auto 0;max-width:62ch;text-align:center;
-  font-size:14px;line-height:1.7;color:var(--muted)}
 .stars-list{list-style:none;columns:3;column-gap:clamp(24px,4vw,70px)}
-.stars-list li{break-inside:avoid;display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-weight:300;font-size:clamp(18px,1.7vw,24px);line-height:1.25;transition:color .3s,padding-left .3s}
+.stars-list li{break-inside:avoid;display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.1vw,30px);line-height:1.2;transition:color .3s,padding-left .3s}
 .stars-list li:hover{color:var(--blue);padding-left:8px}
 .stars-list li span{font-family:var(--sans);font-size:10px;letter-spacing:.2em;font-weight:600;color:var(--muted)}
 @media (max-width:980px){.stars-list{columns:2}}
@@ -357,9 +349,9 @@ section{position:relative}
 }
 
 /* ---------- CONTACT ---------- */
-.contact{background:radial-gradient(80% 60% at 92% 4%, rgba(216,176,106,.22), transparent 62%),linear-gradient(158deg,#22317a 0%,#141d4e 48%,#0b1026 100%);color:#fff;overflow:hidden;padding:clamp(90px,11vw,160px) 0 0}
+.contact{background:radial-gradient(85% 65% at 100% 0%, rgba(227,183,212,.5), transparent 62%),radial-gradient(70% 60% at 0% 100%, rgba(223,127,166,.3), transparent 60%),linear-gradient(158deg,#4a6ddf 0%,#22317a 62%,#0e1536 100%);color:#fff;overflow:hidden;padding:clamp(90px,11vw,160px) 0 0}
 .contact-grid{display:grid;grid-template-columns:7fr 5fr;gap:50px;align-items:end}
-.contact .display{font-size:clamp(44px,7.8vw,120px)}
+.contact .display{font-size:clamp(50px,8.4vw,132px)}
 .contact-sub{margin-top:28px;font-size:15px;color:rgba(244,242,238,.7);max-width:420px}
 .contact-oval{aspect-ratio:1/1.35;max-width:380px;justify-self:end;width:100%}
 .contact-oval img{object-position:50% 16%}
@@ -369,20 +361,20 @@ section{position:relative}
 .links a span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,242,238,.5);font-weight:500}
 .links a b{font-weight:300;font-size:clamp(18px,1.7vw,24px);letter-spacing:-.01em;word-break:break-word}
 .links a:hover{background:rgba(255,255,255,.06);padding-left:16px}
-.footer-word{font-family:var(--serif);font-style:italic;font-weight:200;font-size:13vw;line-height:.95;text-align:center;color:rgba(255,255,255,.16);margin-top:60px;letter-spacing:-.02em;white-space:nowrap;user-select:none}
+.footer-word{font-family:var(--serif);font-style:italic;font-weight:300;font-size:17vw;line-height:.9;text-align:center;color:rgba(255,255,255,.16);margin-top:60px;letter-spacing:-.02em;white-space:nowrap;user-select:none}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:24px var(--pad);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,242,238,.5);border-top:1px solid var(--line-inv)}
 
 /* ---------- INTRO LOADER: flipbook in an arch -> expands into the hero ---------- */
 .intro{position:fixed;inset:0;z-index:100;background:var(--paper);color:var(--ink);transition:opacity .6s}
 .intro.gone{opacity:0;pointer-events:none}
-.intro-frame{position:absolute;left:50%;top:50%;width:var(--fw);height:calc(var(--fw) * 1.32);translate:-50% -50%;border-radius:999px 999px 0 0;overflow:hidden;background:#f1ece1;box-shadow:0 40px 90px -40px rgba(11,16,38,.5);
+.intro-frame{position:absolute;left:50%;top:50%;width:var(--fw);height:calc(var(--fw) * 1.32);translate:-50% -50%;border-radius:999px 999px 0 0;overflow:hidden;background:#e4ebfa;box-shadow:0 40px 90px -40px rgba(11,16,38,.5);
   --fw:min(24vw,300px);clip-path:inset(100% 0 0 0);animation:frameIn 1s .1s cubic-bezier(.77,0,.18,1) forwards;transition:opacity .25s}
 @keyframes frameIn{to{clip-path:inset(0 0 0 0)}}
 .intro-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .intro-frame img.on{opacity:1}
 .intro-stage{position:absolute;inset:0;--fw:min(24vw,300px);--fh:calc(var(--fw) * 1.32);
   clip-path:inset(calc(50% - var(--fh) / 2) calc(50% - var(--fw) / 2) round 999px 999px 0 0);opacity:0;transition:clip-path 1.35s cubic-bezier(.77,0,.18,1),opacity .25s}
-.intro-stage img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.intro-stage img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .intro.final .intro-stage{opacity:1}
 .intro.final .intro-frame{opacity:0}
 .intro.open .intro-stage{clip-path:inset(0 0 0 0 round 0 0 0 0)}
@@ -392,7 +384,7 @@ section{position:relative}
 .intro-brand{font-family:var(--serif);font-size:28px;line-height:1}
 .intro-brand small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.38em;text-transform:uppercase;margin-top:6px;color:var(--muted)}
 .intro-top span,.intro-bot span{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-.intro-count{font-family:var(--serif);font-weight:200;font-size:clamp(72px,11.5vw,176px);line-height:.8;color:var(--blue);font-variant-numeric:lining-nums}
+.intro-count{font-family:var(--serif);font-weight:300;font-size:clamp(90px,15vw,230px);line-height:.8;color:var(--blue);font-variant-numeric:lining-nums}
 .intro-count sup{font-size:.28em;vertical-align:top;margin-left:6px;font-style:italic}
 .intro-bar{position:absolute;left:50%;top:calc(50% + min(24vw,300px) * .66 + 26px);translate:-50% 0;width:min(24vw,300px);height:1px;background:var(--line)}
 .intro-bar i{position:absolute;left:0;top:0;height:1px;width:var(--pr,0%);background:var(--blue);transition:width .2s}
@@ -405,7 +397,7 @@ section{position:relative}
 }
 
 /* ---------- PROMISE / MANIFESTO ---------- */
-.promise{padding:clamp(96px,10vw,165px) 0 clamp(70px,7.5vw,115px)}
+.promise{padding:clamp(100px,13vw,200px) 0 clamp(60px,8vw,120px)}
 .promise .eyebrow{margin-bottom:40px}
 .manifesto{font-weight:200;font-size:clamp(32px,4.9vw,76px);line-height:1.08;letter-spacing:-.035em;max-width:1250px}
 .manifesto em{font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-.01em;color:var(--blue)}
@@ -414,13 +406,7 @@ section{position:relative}
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(60px,8vw,120px);border-top:1px solid var(--line)}
 .pillar{padding:30px 26px 10px 0;border-right:1px solid var(--line);margin-right:26px}
 .pillar:last-child{border-right:0;margin-right:0}
-.pillar i{font-style:normal;font-family:var(--serif);font-size:42px;line-height:1;font-weight:300;display:block;margin-bottom:26px;color:var(--blue)}
-.pil-ic{display:block;width:26px;height:26px;margin:0 0 14px;fill:none;stroke:var(--blue);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;
-  transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.pillar:hover .pil-ic{transform:translateY(-3px)}
-.pillar{position:relative;transition:background .45s}
-.pillar::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--rose));transition:width 1.1s cubic-bezier(.16,1,.3,1)}
-.pillar.in::after{width:calc(100% - 26px)}
+.pillar i{font-style:normal;font-family:var(--serif);font-size:54px;line-height:1;font-weight:300;display:block;margin-bottom:26px;color:var(--blue)}
 .pillar h3{font-weight:500;font-size:17px;letter-spacing:-.01em;margin-bottom:10px}
 .pillar p{font-size:14px;color:var(--ink-2);line-height:1.6}
 
@@ -428,13 +414,13 @@ section{position:relative}
 .bride{height:230vh;background:var(--ink);color:var(--paper)}
 .bride-stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
 .bride-media{position:relative;overflow:hidden}
-.bride-media img,.bride-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.bride-media img,.bride-media video{transform:scale(calc(1 + var(--r,0) * .0012));transition:transform .2s linear}
+.bride-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.bride-media img{transform:scale(calc(1 + var(--r,0) * .0012));transition:transform .2s linear}
 .bride-media .stamp{position:absolute;left:24px;bottom:24px;z-index:2;font-size:10px;letter-spacing:.3em;text-transform:uppercase;background:rgba(13,13,13,.55);backdrop-filter:blur(6px);padding:9px 14px;border-radius:30px}
 .bride-text{display:flex;flex-direction:column;justify-content:center;padding:100px clamp(24px,6vw,110px)}
 .bride-text .eyebrow{color:rgba(244,242,238,.6);margin-bottom:30px}
-.bride-text h2{font-family:var(--serif);font-weight:200;text-transform:uppercase;letter-spacing:.055em;line-height:1.1;font-size:clamp(30px,3.8vw,62px)}
-.bride-text h2 em{font-style:italic;font-weight:300;text-transform:none;letter-spacing:.005em;color:#e8d7af}
+.bride-text h2{font-weight:200;font-size:clamp(44px,5.6vw,92px);line-height:.98;letter-spacing:-.035em}
+.bride-text h2 em{font-family:var(--serif);font-style:italic;font-weight:300;color:#a9bcff}
 .bride-text>p{margin-top:30px;font-size:15px;line-height:1.7;color:rgba(244,242,238,.72);max-width:470px}
 .bride-steps{list-style:none;margin-top:36px;border-top:1px solid var(--line-inv);max-width:470px}
 .bride-steps li{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--line-inv);font-size:14px;opacity:.3;transition:opacity .5s}
@@ -445,8 +431,8 @@ section{position:relative}
 .show{height:var(--show-h,420vh);background:var(--paper)}
 .show-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
 .show-head{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:0 var(--pad);margin-bottom:30px}
-.show-head .display{font-size:clamp(34px,4.8vw,76px)}
-.show-count{font-family:var(--serif);font-size:clamp(22px,2.3vw,34px);font-weight:300;white-space:nowrap}
+.show-head .display{font-size:clamp(40px,5.2vw,84px)}
+.show-count{font-family:var(--serif);font-size:clamp(28px,3vw,44px);font-weight:300;white-space:nowrap}
 .show-track{display:flex;gap:clamp(14px,1.6vw,26px);padding:0 var(--pad);width:max-content;will-change:transform}
 .card{position:relative;flex:none;height:min(58svh,620px);overflow:hidden;color:#fff}
 .card.t{aspect-ratio:3/4}.card.w{aspect-ratio:4/3.4}
@@ -456,7 +442,7 @@ section{position:relative}
 .card figcaption span{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
 .card figcaption b{font-weight:300;font-size:clamp(20px,1.9vw,28px);letter-spacing:-.02em;line-height:1.1}
 .card.quote-card{background:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:34px;aspect-ratio:3/4}
-.card.quote-card p{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2vw,32px);line-height:1.22}
+.card.quote-card p{font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.6vw,42px);line-height:1.08}
 .card.quote-card p em{font-style:italic}
 .card.quote-card small{font-size:10px;letter-spacing:.26em;text-transform:uppercase;opacity:.6}
 .show-bar{margin:30px var(--pad) 0;height:1px;background:var(--line);position:relative}
@@ -466,8 +452,8 @@ section{position:relative}
 .reels{background:var(--sky);color:var(--ink);padding:clamp(100px,12vw,180px) 0 clamp(120px,12vw,190px);overflow:hidden}
 .reels-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:clamp(44px,5vw,80px)}
 .reels-head .eyebrow{margin-bottom:26px}
-.reels h2{font-family:var(--serif);font-weight:200;text-transform:uppercase;letter-spacing:.055em;line-height:1.1;font-size:clamp(26px,4vw,64px)}
-.reels h2 em{font-style:italic;font-weight:300;text-transform:none;letter-spacing:.005em;color:var(--blue)}
+.reels h2{font-weight:200;font-size:clamp(34px,6vw,96px);line-height:.98;letter-spacing:-.035em}
+.reels h2 em{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--blue)}
 .reels-note{color:var(--ink-2);font-size:15px;line-height:1.7;max-width:390px}
 .reels-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,56px);justify-items:center;align-items:start}
 .phone{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;border-radius:34px;overflow:hidden;border:6px solid #fff;box-shadow:0 40px 80px -30px rgba(11,16,38,.55);background:#111}
@@ -528,14 +514,14 @@ body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;
 }
 
 /* crossed marquee bands */
-.band{position:relative;height:clamp(150px,16vw,230px);overflow:hidden;background:var(--paper)}
-.band-row{position:absolute;left:-5%;right:-5%;top:50%;display:flex;white-space:nowrap;padding:11px 0;font-family:var(--serif);font-weight:300;font-size:clamp(16px,1.9vw,28px);line-height:1}
+.band{position:relative;height:clamp(200px,22vw,320px);overflow:hidden;background:var(--paper)}
+.band-row{position:absolute;left:-5%;right:-5%;top:50%;display:flex;white-space:nowrap;padding:20px 0;font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.6vw,70px);line-height:1}
 .band-row.a span{font-style:italic}
 .band-row div{display:flex;animation:scroll 40s linear infinite}
 .band-row span{padding:0 26px;display:flex;align-items:center;gap:52px}
 .band-row span::after{content:"✦";font-family:var(--sans);font-size:.5em}
-.band-row.a{top:72%;background:var(--blue);color:#fff;transform:translateY(-50%) rotate(-2.4deg);z-index:2}
-.band-row.b{top:29%;background:var(--sky);color:var(--blue);border-top:1px solid rgba(74,109,223,.35);border-bottom:1px solid rgba(74,109,223,.35);transform:translateY(-50%) rotate(2deg)}
+.band-row.a{background:var(--blue);color:#fff;transform:translateY(-50%) rotate(-4deg);z-index:2}
+.band-row.b{background:var(--sky);color:var(--blue);border-top:1px solid rgba(74,109,223,.35);border-bottom:1px solid rgba(74,109,223,.35);transform:translateY(-50%) rotate(3deg)}
 .band-row.b div{animation-direction:reverse}
 .band-row.b span{font-family:var(--serif);font-style:italic;font-weight:300;text-transform:none}
 
@@ -552,9 +538,9 @@ body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;
 .reel3-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .reel3-head{position:absolute;left:0;right:0;top:clamp(90px,13svh,130px);text-align:center;z-index:2;opacity:calc(1 - var(--p,0) * 2.4);translate:0 calc(var(--p,0) * -60px);pointer-events:none}
 .reel3-head .eyebrow{justify-content:center;margin-bottom:18px}
-.reel3-head h2{font-family:var(--serif);font-weight:200;text-transform:uppercase;letter-spacing:.055em;line-height:1.1;font-size:clamp(30px,3.8vw,64px)}
-.reel3-head h2 em{font-style:italic;font-weight:300;text-transform:none;letter-spacing:.005em;color:var(--blue)}
-.r3{position:absolute;top:50%;left:50%;overflow:hidden;background:#0b1026;will-change:width,height,transform,border-radius;box-shadow:0 40px 90px -40px rgba(11,16,38,.55)}
+.reel3-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.6vw,96px);line-height:.98;letter-spacing:-.01em}
+.reel3-head h2 em{font-style:italic;color:var(--blue)}
+.r3{position:absolute;top:50%;left:50%;overflow:hidden;background:#dfe6f8;will-change:width,height,transform,border-radius;box-shadow:0 40px 90px -40px rgba(11,16,38,.55)}
 .r3 video{width:100%;height:100%;object-fit:cover;display:block}
 .reel3-cap{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;z-index:3;display:flex;justify-content:space-between;align-items:end;color:#fff;opacity:calc((var(--p,0) - .72) * 4);pointer-events:none}
 .reel3-cap b{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.4vw,72px);line-height:1}
@@ -570,7 +556,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;
 .ev-cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,5vw,96px) clamp(24px,3.4vw,60px)}
 .ev-cards>*:nth-child(even){margin-top:clamp(40px,9vw,140px)}
 .ev-card{display:block;color:inherit}
-.ev-card-img{position:relative;display:block;aspect-ratio:4/5;background:#f1ece1}
+.ev-card-img{position:relative;display:block;aspect-ratio:4/5;background:#e4ebfa}
 .ev-card-img img{width:100%;height:100%;object-fit:cover}
 .ev-card-img::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(11,16,38,0) 50%,rgba(11,16,38,.5));opacity:0;transition:opacity .6s;pointer-events:none}
 .ev-card:hover .ev-card-img::before{opacity:1}
@@ -616,7 +602,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;
 section.wrap{padding-left:var(--pad);padding-right:var(--pad)}
 
 .contact .eyebrow{color:rgba(255,255,255,.75)}
-.contact .display em{color:#f0d9a8}
+.contact .display em{color:#efd3eb}
 .contact-oval{border:6px solid rgba(255,255,255,.9)}
 
 /* ---------- responsive ---------- */
@@ -638,9 +624,9 @@ section.wrap{padding-left:var(--pad);padding-right:var(--pad)}
   .diff-oval{grid-column:1/-1;grid-row:1;max-width:300px;justify-self:center;margin-top:-4vw}
 }
 @media (max-width:700px){
-  .display{font-size:clamp(27px,7.8vw,48px);letter-spacing:.04em}
-  .contact .display{font-size:clamp(30px,8.6vw,52px)}
-  .reels h2{font-size:clamp(26px,7.4vw,46px);letter-spacing:.04em}
+  .display{font-size:clamp(30px,8.6vw,52px);letter-spacing:-.025em}
+  .contact .display{font-size:clamp(34px,9.6vw,58px)}
+  .reels h2{font-size:clamp(30px,8.6vw,52px)}
   .city-names{font-size:clamp(27px,7.6vw,44px)}
   .stat b{font-size:clamp(34px,9.4vw,54px)}
   .ev-card-cap b{font-size:clamp(23px,6.2vw,34px)}
@@ -674,18 +660,18 @@ body{font-weight:300;letter-spacing:.005em}
 /* логотип: Gravity у серифі + Moments рукописним */
 .logo,.intro-brand{font-family:var(--serif);line-height:1;display:block}
 .logo b,.intro-brand b{display:inline-block;font-weight:500;font-size:24px;letter-spacing:.005em}
-.logo i,.intro-brand i{display:inline-block;font-family:var(--script);font-style:normal;text-transform:none;letter-spacing:0;font-size:26px;line-height:.7;margin-left:.04em;color:inherit;transform:translateY(.08em)}
+.logo i,.intro-brand i{display:inline-block;font-family:var(--script);font-style:normal;font-size:33px;line-height:.7;margin-left:-.14em;color:inherit;transform:translateY(.1em)}
 .intro-brand b{font-size:26px}.intro-brand i{font-size:34px}
 .nav.scrolled{background:rgba(249,247,249,.9)}
 
 /* перший екран: фірмовий градієнт замість глухої темряви */
-.hero{background:#0b1026}
+.hero{background:#dfe6f8}
 .hero-bg img{object-position:50% 52%}
 .hero-veil{background:
   linear-gradient(180deg,rgba(7,11,28,.6) 0%,rgba(7,11,28,.22) 34%,rgba(7,11,28,.1) 52%,rgba(38,29,25,.74) 100%),
   linear-gradient(112deg,rgba(34,49,122,.46) 0%,rgba(195,209,247,.2) 38%,rgba(227,183,212,.5) 74%,rgba(223,127,166,.3) 100%)}
-.hero-eyebrow,.hero-eyebrow i{color:#e0c48a;background-color:#e0c48a}
-.hero-eyebrow{background:none;color:#e0c48a}
+.hero-eyebrow,.hero-eyebrow i{color:#e6e6f8;background-color:#e6e6f8}
+.hero-eyebrow{background:none;color:#e9e2f1}
 .hero h1{font-weight:400;font-size:clamp(38px,5.4vw,96px);line-height:1.0;margin-top:22px}
 .hero-lead{max-width:40em}
 .founder-img img{object-position:50% 42%}
@@ -772,23 +758,23 @@ body{font-weight:300;letter-spacing:.005em}
 .btn-primary:hover{background:linear-gradient(118deg,var(--blue) 0%,var(--rose) 100%);color:#fff;
   box-shadow:0 22px 50px -14px rgba(227,183,212,.85)}
 .btn-ghost{border-radius:999px}
-.nav-cta{padding:14px 22px;white-space:nowrap;background:linear-gradient(118deg,#c2a05c 0%,#f0d9a8 46%,#c2a05c 100%);
+.nav-cta{padding:14px 26px;background:linear-gradient(118deg,var(--blue) 0%,#7e9ae7 60%,var(--rose) 130%);
   background-size:180% 100%;background-position:0 0;transition:background-position .55s cubic-bezier(.16,1,.3,1),transform .3s,box-shadow .35s;
-  box-shadow:0 14px 30px -14px rgba(194,160,92,.75);color:#1a1405;font-weight:700}
-.nav-cta:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(216,176,106,.85)}
-.fab{padding:20px 34px;font-size:12.5px;letter-spacing:.14em;gap:13px;background:linear-gradient(118deg,#c2a05c 0%,#f0d9a8 46%,#c2a05c 100%);background-size:170% 100%;color:#1a1405;
+  box-shadow:0 14px 30px -14px rgba(74,109,223,.75)}
+.nav-cta:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(227,183,212,.9)}
+.fab{padding:17px 28px;background:linear-gradient(118deg,var(--blue) 0%,var(--rose) 160%);background-size:170% 100%;
   transition:transform .6s cubic-bezier(.16,1,.3,1),background-position .5s}
 .fab.on:hover{background-position:100% 0}
 .btn{padding:18px 30px}
-.btn-light{background:linear-gradient(118deg,#c2a05c 0%,#f0d9a8 46%,#c2a05c 100%);color:#1a1405;font-weight:700;border:0;box-shadow:0 16px 36px -16px rgba(216,176,106,.8)}
-.btn-light:hover{background:linear-gradient(118deg,#d8b06a 0%,#ffeec6 46%,#d8b06a 100%);color:#1a1405}
-.dlg-form button{border-radius:999px;background:linear-gradient(118deg,#c2a05c 0%,#f0d9a8 46%,#c2a05c 100%);background-size:170% 100%;color:#1a1405;transition:background-position .5s}
+.btn-light{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.btn-light:hover{background:#fff;color:var(--blue-2);border-color:#fff}
+.dlg-form button{border-radius:999px;background:linear-gradient(118deg,var(--blue) 0%,var(--rose) 150%);background-size:170% 100%;transition:background-position .5s}
 .dlg-form button:hover{background-position:100% 0}
 
 /* — рожеві зони, щоб сторінка не була суцільно синьою — */
-.reviews{background:linear-gradient(170deg,#faf5e9 0%,#f8f6f0 55%,var(--paper) 100%)}
-.events{background:linear-gradient(180deg,var(--paper) 0%,#f3eee1 100%)}
-.gallery{background:linear-gradient(180deg,#f3eee1 0%,var(--paper) 38%)}
+.reviews{background:linear-gradient(170deg,#fdf0f6 0%,#fbf4fa 55%,var(--paper) 100%)}
+.events{background:linear-gradient(180deg,var(--paper) 0%,#fdf2f8 100%)}
+.gallery{background:linear-gradient(180deg,#fdf2f8 0%,var(--paper) 38%)}
 .eyebrow::before{background:linear-gradient(90deg,var(--gold),var(--rose))}
 .display em{color:var(--blue)}
 .events .display em,.gallery .display em{
@@ -833,11 +819,11 @@ body{font-weight:300;letter-spacing:.005em}
   padding:clamp(24px,2.4vw,34px);border-radius:24px;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
 .gm-star:hover{transform:translateY(-8px);box-shadow:inset 0 0 0 1px rgba(223,127,166,.45),0 32px 60px -34px rgba(11,16,38,.5)}
 .gm-star{box-shadow:inset 0 0 0 1px rgba(223,127,166,.22)}
-.gm-star.a{background:linear-gradient(160deg,#e3ebff 0%,#eef1fb 62%,#fff 100%)}
-.gm-star.b{background:linear-gradient(160deg,#e0c48a 0%,#f4ecda 62%,#fff 100%)}
-.gm-star.c{background:linear-gradient(160deg,#cdb482 0%,#f1ece1 62%,#fff 100%)}
-.gm-star.d{background:linear-gradient(160deg,#c2a05c 0%,#e8d7af 55%,#faf7ef 100%)}
-.gm-star-tag{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#c2a05c}
+.gm-star.a{background:linear-gradient(160deg,#dde6fa 0%,#eef3fd 62%,#fff 100%)}
+.gm-star.b{background:linear-gradient(160deg,#b9cbf4 0%,#e7eefc 62%,#fff 100%)}
+.gm-star.c{background:linear-gradient(160deg,#eccfe6 0%,#faeef7 62%,#fff 100%)}
+.gm-star.d{background:linear-gradient(160deg,#d9a3ca 0%,#f1dcee 55%,#fbf2f9 100%)}
+.gm-star-tag{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#b55a85}
 .gm-star h3{margin-top:14px;font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.3vw,34px);line-height:1.08;letter-spacing:-.01em}
 .gm-star p{margin-top:12px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
 .gm-ask{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
@@ -853,35 +839,19 @@ body{font-weight:300;letter-spacing:.005em}
 .hero-bg{left:auto;right:0;width:42%;inset-block:0;overflow:hidden;
   translate:calc(var(--mx,0) * -6px) calc(var(--sp,0) * 90px);
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%)}
-.hero-bg video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.hero-bg video{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
 .hero-veil{left:auto;right:0;width:42%;inset-block:0;
   background:linear-gradient(200deg,rgba(74,109,223,.14) 0%,transparent 46%)}
 .hero-center{top:50%;translate:0 calc(-50% + var(--sp,0) * -60px);width:min(780px,54vw)}
-.hero-eyebrow{color:#e0c48a;text-shadow:none}
-.hero-eyebrow i{background:#e0c48a}
-.hero h1{color:#fff;text-shadow:none;font-size:clamp(36px,5.1vw,92px);line-height:1.04;letter-spacing:-.03em}
+.hero-eyebrow{color:#aebcf2;text-shadow:none}
+.hero-eyebrow i{background:#aebcf2}
+.hero h1{color:#fff;text-shadow:none;font-size:clamp(30px,3.5vw,60px);line-height:1.08}
 .hero h1 .line span{white-space:nowrap}
-@media(max-width:760px){.hero h1{font-size:clamp(30px,7.6vw,46px)}.hero h1 .line span{white-space:normal}}
 @media (max-width:820px){.hero h1{font-size:clamp(26px,7vw,44px)}.hero h1 .line span{white-space:normal}}
 .hero h1 em{color:var(--peri)}
 .hero-lead{color:rgba(232,237,252,.85);text-shadow:none;max-width:30em}
 .hero-sign{margin-top:clamp(28px,3vw,42px);padding-top:20px;border-top:1px solid rgba(255,255,255,.22);
-  display:flex;align-items:flex-start;gap:clamp(13px,1.4vw,20px);
   opacity:0;animation:fadeIn 1.2s 1.5s forwards}
-.hero-face{width:clamp(52px,4.6vw,66px);height:clamp(52px,4.6vw,66px);flex:0 0 auto;border-radius:50%;
-  object-fit:cover;object-position:50% 22%;
-  border:1px solid rgba(224,196,138,.5);box-shadow:0 10px 26px -12px rgba(0,0,0,.8)}
-.hero-sign-txt{min-width:0}
-.hero-cred{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
-.hero-cred li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.45;
-  color:rgba(232,237,252,.74);font-weight:300}
-.hero-cred li::before{content:"";position:absolute;left:0;top:.56em;width:4px;height:4px;border-radius:50%;
-  background:#e0c48a}
-.hero-cred i{font-style:normal;font-weight:600;color:#f0d9a8}
-@media(max-width:700px){
-  .hero-cred li{font-size:12px}
-  .hero-face{width:48px;height:48px}
-}
 .hero-sign b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.8vw,26px);line-height:1.1;color:#fff}
 .hero-sign span{display:block;margin-top:8px;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(232,237,252,.6);font-weight:600}
 .btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.07);backdrop-filter:blur(8px)}
@@ -901,16 +871,11 @@ body{font-weight:300;letter-spacing:.005em}
 
 @media (max-width:820px){
   .hero{height:auto;min-height:0;padding-bottom:36px}
-  .hero-bg{position:relative;width:100%;height:56svh;min-height:330px;translate:none;
-    -webkit-mask-image:linear-gradient(180deg,#000 88%,transparent 100%);
-    mask-image:linear-gradient(180deg,#000 88%,transparent 100%)}
-  .hero-veil{position:absolute;top:0;width:100%;height:56svh;min-height:330px;
-    background:
-      linear-gradient(180deg,rgba(7,11,28,.5) 0%,rgba(7,11,28,.04) 22%,rgba(7,11,28,.05) 52%,
-        rgba(7,11,28,.4) 78%,rgba(7,11,28,.8) 93%,var(--ink) 100%),
-      linear-gradient(90deg,rgba(7,11,28,.4) 0%,rgba(7,11,28,.08) 46%,rgba(7,11,28,0) 100%)}
-  .hero-center{position:relative;z-index:3;top:auto;translate:none;width:auto;left:auto;right:auto;
-    margin-top:0;padding:14px var(--pad) 0;text-align:left;align-items:flex-start;opacity:1}
+  .hero-bg{position:relative;width:100%;height:62svh;min-height:380px;translate:none;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+  .hero-veil{position:absolute;top:0;width:100%;height:62svh;min-height:380px}
+  .hero-center{position:relative;top:auto;translate:none;width:auto;left:auto;right:auto;
+    padding:10px var(--pad) 0;text-align:left;align-items:flex-start;opacity:1}
   .hero-cta{align-items:stretch;flex-direction:column;width:100%;max-width:360px}
   .hero-foot{position:relative;left:auto;right:auto;bottom:auto;padding:24px var(--pad) 0;justify-content:space-between}
   .hero-foot span:first-child{display:none}
@@ -933,7 +898,6 @@ body{font-weight:300;letter-spacing:.005em}
 .logo i{color:inherit}
 .nav:not(.scrolled) .logo i{color:#fff}
 body.is-loading{overflow:hidden}
-.intro-stage video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 
 /* — орбіта підрядників — */
 .orbit{position:relative;width:min(640px,78vw);aspect-ratio:1;margin:clamp(34px,5vw,70px) auto clamp(26px,3vw,40px)}
@@ -953,9 +917,6 @@ body.is-loading{overflow:hidden}
   box-shadow:0 18px 40px -24px rgba(11,16,38,.5),inset 0 0 0 1px rgba(74,109,223,.18);
   transition:box-shadow .45s,scale .45s cubic-bezier(.34,1.4,.64,1)}
 .orb:hover{scale:1.07;box-shadow:0 24px 50px -22px rgba(74,109,223,.6),inset 0 0 0 1px var(--blue)}
-.orb{grid-auto-flow:row;gap:clamp(5px,.7vw,9px)}
-.orb-ic{width:clamp(18px,2.2vw,27px);height:clamp(18px,2.2vw,27px);fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.orb:hover .orb-ic{transform:translateY(-2px) scale(1.08)}
 .orb em{font-style:normal;font-size:clamp(10px,1.1vw,13.5px);font-weight:600;letter-spacing:.1em;
   text-transform:uppercase;color:var(--ink-2);text-align:center;padding:0 6px}
 .orbit-note{max-width:44em;margin:0 auto;text-align:center;font-size:15px;line-height:1.75;color:var(--ink-2)}
@@ -967,443 +928,8 @@ body.is-loading{overflow:hidden}
   .orb{position:static;width:auto;aspect-ratio:1;transform:none}
   .orbit-note{text-align:left}
 }
-
-/* ---- кружечки артистів ---- */
-.gm-circles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,46px) clamp(14px,2vw,30px);
-  margin-top:clamp(28px,3.4vw,48px)}
-.gc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-.gc-pic{position:relative;width:clamp(96px,11vw,164px);aspect-ratio:1;border-radius:50%;overflow:hidden;
-  display:grid;place-items:center;margin-bottom:14px;
-  background:linear-gradient(158deg,#e7ddc4 0%,#f6f1e6 58%,#fff 100%);
-  box-shadow:inset 0 0 0 1px rgba(223,127,166,.3),0 22px 42px -26px rgba(11,16,38,.5);
-  transition:transform .55s cubic-bezier(.16,1,.3,1),box-shadow .55s}
-.gc:hover .gc-pic{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(74,109,223,.55),0 30px 54px -26px rgba(11,16,38,.55)}
-.gc-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;
-  transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
-.gc:hover .gc-pic img{transform:scale(1.07)}
-.gc-pic i{font-style:normal;font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.6vw,36px);
-  color:rgba(74,109,223,.5);letter-spacing:.04em}
-.gc b{font-family:var(--serif);font-weight:400;font-size:clamp(16px,1.5vw,21px);line-height:1.2;letter-spacing:-.01em}
-.gc-tag{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-@media(max-width:820px){.gm-circles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.gm-circles{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
-  .gc-pic{width:clamp(84px,32vw,124px);margin-bottom:11px}}
-
-/* ---- ряд підрядників замість орбіти ---- */
-.chain{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);
-  margin:clamp(34px,4vw,58px) 0 clamp(24px,2.6vw,34px);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.chain li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
-  padding:clamp(26px,3vw,40px) 10px;border-right:1px solid var(--line);transition:background .4s}
-.chain li:last-child{border-right:0}
-.chain li:hover{background:rgba(74,109,223,.04)}
-.chain-ic{width:clamp(66px,6.4vw,94px);height:auto;aspect-ratio:1;object-fit:contain;
-  transition:transform .55s cubic-bezier(.16,1,.3,1);
-  filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
-.chain li:hover .chain-ic{transform:translateY(-4px)}
-.chain b{font-weight:500;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
-@media(max-width:860px){
-  .chain{grid-template-columns:repeat(3,1fr)}
-  .chain li:nth-child(3n){border-right:0}
-  .chain li:nth-child(-n+3){border-bottom:1px solid var(--line)}
-}
-@media(max-width:480px){
-  .chain{grid-template-columns:repeat(2,1fr)}
-  .chain li:nth-child(3n){border-right:1px solid var(--line)}
-  .chain li:nth-child(2n){border-right:0}
-  .chain li:nth-child(-n+4){border-bottom:1px solid var(--line)}
-}
-
-/* ---- показ подій: чотири рілси ---- */
-@media(max-width:1180px){.nav-links{gap:14px;font-size:10.5px;letter-spacing:.06em}.logo small{display:none}}
-.reels-row.two{grid-template-columns:repeat(2,1fr);max-width:720px;margin-inline:auto;gap:clamp(16px,3vw,40px)}
-@media(max-width:620px){.reels-row.two{grid-template-columns:1fr 1fr;gap:12px}.reels-row.two>.phone.low{margin-top:0}}
-.reels-row.four{grid-template-columns:repeat(4,1fr)}
-@media(max-width:1100px){.reels-row.four{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:820px){
-  .reels-row.four{grid-template-columns:repeat(2,1fr);gap:14px}
-  .reels-row.four>.phone:nth-child(3){grid-column:auto;max-width:340px}
-  .reels-row.four>.phone.low{margin-top:0}
-}
-
-/* ============ КІНОШНИЙ ВХІД ============ */
-.intro{position:fixed;inset:0;z-index:100;background:#04060e;display:grid;place-items:center;overflow:hidden;
-  transition:opacity .95s cubic-bezier(.4,0,.2,1),visibility .95s}
-.intro.gone{opacity:0;visibility:hidden;pointer-events:none}
-.intro .intro-stage{position:absolute;inset:0;opacity:1;clip-path:none}
-.intro .intro-stage img{width:100%;height:100%;object-fit:cover;display:block;
-  transform:scale(1.14);animation:introPush 7s cubic-bezier(.22,.6,.3,1) forwards}
-@keyframes introPush{to{transform:scale(1)}}
-.intro .intro-stage #introVid{width:100%;height:100%;object-fit:cover;display:block;
-  transform:none;animation:none}
-@media (orientation:landscape){.intro .intro-stage #introVid{object-fit:contain}}
-.intro::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 78% 34% at 50% 52%,rgba(4,6,14,.82) 0%,rgba(4,6,14,.5) 55%,transparent 100%),
-    linear-gradient(180deg,rgba(4,6,14,.3) 0%,transparent 20%,transparent 72%,rgba(4,6,14,.8) 100%)}
-
-.intro-mark{position:relative;z-index:2;text-align:center;color:#fff;padding:0 24px}
-.intro-name{display:block;opacity:1;filter:none;transform:none;animation:none;white-space:nowrap}
-.intro-name b{opacity:0;filter:blur(9px);transform:translateY(14px);
-  animation:markIn 1.5s cubic-bezier(.16,1,.3,1) .45s forwards}
-.intro-name i{clip-path:inset(-30% 100% -34% -6%);
-  animation:writeIn 2.2s cubic-bezier(.42,.02,.24,1) 1.45s forwards}
-@keyframes writeIn{to{clip-path:inset(-30% -10% -34% -6%)}}
-.intro-name b{display:inline-block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,8.4vw,112px);
-  letter-spacing:.012em;line-height:1}
-.intro-name i{font-family:var(--script);font-style:normal;font-size:clamp(54px,11.4vw,152px);
-  line-height:.7;margin-left:-.1em;display:inline-block;transform:translateY(.09em)}
-.intro-rule{display:block;width:0;height:1px;margin:clamp(18px,2.4vw,30px) auto 0;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
-  animation:ruleIn 1.5s cubic-bezier(.16,1,.3,1) 1.15s forwards}
-@keyframes ruleIn{to{width:min(300px,58vw)}}
-.intro-mark small{display:block;margin-top:clamp(13px,1.6vw,20px);
-  font-size:clamp(8.5px,.85vw,10.5px);letter-spacing:.44em;text-transform:uppercase;
-  color:rgba(255,255,255,.62);opacity:0;animation:fadeSoft 1.3s ease 1.5s forwards}
-@keyframes markIn{to{opacity:1;filter:blur(0);transform:none}}
-@keyframes fadeSoft{to{opacity:1}}
-.intro-mark.out{animation:markOut .95s cubic-bezier(.4,0,.2,1) forwards}
-@keyframes markOut{to{opacity:0;filter:blur(7px);transform:translateY(-12px) scale(1.05)}}
-
-
-/* ---- ялинка на заставці: лампи загоряються в міру завантаження ---- */
-.ny-tree{display:block;width:clamp(96px,10.5vw,146px);height:auto;margin:0 auto clamp(12px,1.6vw,22px);overflow:visible}
-.ny-tree .lines path{fill:none;stroke:#d8b06a;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:1;stroke-dashoffset:1;animation:treeDraw 1.45s cubic-bezier(.65,0,.35,1) .15s forwards}
-.ny-tree .lines path:nth-child(2){animation-delay:.32s}
-.ny-tree .lines path:nth-child(3){animation-delay:.49s}
-.ny-tree .lines path:nth-child(4){animation-delay:.72s}
-.ny-tree .lines path:nth-child(5){animation-delay:.84s}
-.ny-tree .swags path{fill:none;stroke:rgba(216,176,106,.42);stroke-width:1.1;stroke-linecap:round;
-  stroke-dasharray:1;stroke-dashoffset:1;animation:treeDraw 1.1s ease .95s forwards}
-@keyframes treeDraw{to{stroke-dashoffset:0}}
-.ny-tree .b{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;
-  transition:opacity .4s ease,transform .55s cubic-bezier(.2,1.7,.4,1)}
-.ny-tree .b .dot{fill:#ffeec6}
-.ny-tree .b .gl{fill:#d8b06a;opacity:.3}
-.ny-tree .b.on{opacity:1;transform:none;animation:bulbPulse 2.6s ease-in-out calc(1.2s + var(--i) * .17s) infinite}
-.ny-tree .star .dot{fill:#fff}
-.ny-tree .star .gl{opacity:.42}
-.ny-tree .star.on{animation:starPop .9s cubic-bezier(.2,1.5,.4,1) forwards,bulbPulse 3.4s ease-in-out 1.1s infinite}
-@keyframes bulbPulse{0%,100%{opacity:1}50%{opacity:.52}}
-@keyframes starPop{0%{transform:scale(.3) rotate(-35deg)}100%{transform:none}}
-
-/* золотий пил, що тихо падає за маркою */
-.intro-snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.intro-snow i{position:absolute;top:0;width:3px;height:3px;border-radius:50%;background:#d8b06a;
-  opacity:0;animation:dust linear infinite}
-@keyframes dust{
-  0%{transform:translate3d(0,-10vh,0);opacity:0}
-  12%{opacity:.75}
-  88%{opacity:.55}
-  100%{transform:translate3d(var(--dx,14px),112vh,0);opacity:0}}
-@media(max-width:700px){.ny-tree{width:clamp(76px,21vw,102px)}}
-
-
-
-/* ---- мерехтлива гірлянда поверх кадру: у ролику вона статична ---- */
-.hero-sparks{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;display:none}
-@media(max-width:820px){.hero-sparks{display:block;right:52%;bottom:46%}}
-.hero-sparks i{position:absolute;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,232,180,.95) 0%,rgba(216,176,106,.55) 38%,transparent 72%);
-  animation:sparkPulse ease-in-out infinite}
-@keyframes sparkPulse{0%,100%{opacity:.18;transform:scale(.75)}50%{opacity:1;transform:scale(1.2)}}
-@media (prefers-reduced-motion:reduce){.hero-sparks i{animation:none;opacity:.6}}
-
-/* ---- знак на першому екрані, поверх келиха ---- */
-.hero-crest{display:none;flex-direction:column;align-items:center;gap:10px;
-  pointer-events:none;text-align:center;padding:26px 24px 2px;position:relative;z-index:3}
-@media(max-width:820px){.hero-crest{display:flex}}
-.hero-crest .hero-crest-logo{width:clamp(44px,11.5vw,58px);height:auto;aspect-ratio:1;object-fit:contain;
-  filter:drop-shadow(0 14px 34px rgba(0,0,0,.65));opacity:0;animation:none}
-.hero-crest-name{display:block;color:#fff;white-space:nowrap;
-  text-shadow:0 6px 30px rgba(4,6,14,.8),0 2px 10px rgba(4,6,14,.6)}
-.hero-crest-name b{display:inline-block;font-family:var(--serif);font-weight:400;
-  font-size:clamp(23px,6.4vw,32px);letter-spacing:.012em;line-height:1;
-  opacity:0;filter:blur(8px);transform:translateY(12px)}
-.hero-crest-name i{display:inline-block;font-family:var(--script);font-style:normal;
-  font-size:clamp(31px,8.8vw,44px);line-height:.7;margin-left:-.1em;transform:translateY(.09em);
-  clip-path:inset(-30% 100% -34% -6%)}
-/* рушає, коли заставка пішла */
-html.lit .hero-crest .hero-crest-logo{animation:markIn 1.2s cubic-bezier(.16,1,.3,1) 1.35s forwards}
-html.lit .hero-crest-name b{animation:markIn 1.3s cubic-bezier(.16,1,.3,1) 1.6s forwards}
-html.lit .hero-crest-name i{animation:writeIn 2.1s cubic-bezier(.42,.02,.24,1) 2.15s forwards}
-/* поки людина нагорі — знак у шапці не дублюємо */
-@media(max-width:820px){
-  .nav:not(.scrolled) .logo{opacity:0;pointer-events:none}
-  .nav .logo{transition:opacity .45s ease}
-}
-@media (prefers-reduced-motion:reduce){
-  html.lit .hero-crest .hero-crest-logo,html.lit .hero-crest-name b,html.lit .hero-crest-name i{animation:none}
-  .hero-crest .hero-crest-logo,.hero-crest-name b{opacity:1;filter:none;transform:none}
-  .hero-crest-name i{clip-path:none}
-}
-
-/* ============ ЗЕРНО Й ВІНЬЄТКА ============ */
-.grain{position:absolute;inset:-60%;z-index:2;pointer-events:none;opacity:.07;
-  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:190px 190px;
-  animation:grainMove .9s steps(3) infinite;will-change:transform}
-@keyframes grainMove{
-  0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-2%)}100%{transform:translate(0,0)}}
-.vig{position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(ellipse at 52% 44%,transparent 38%,rgba(4,6,14,.5) 100%)}
-
-/* ============ ШТОРКИ ============ */
-.bar{position:absolute;left:0;right:0;z-index:4;height:7.5vh;background:#04060e;pointer-events:none;
-  transition:height 1.5s cubic-bezier(.16,1,.3,1) .15s}
-.bar-t{top:0}.bar-b{bottom:0}
-html.lit .bar{height:0}
-@media(max-width:700px){.bar{height:5vh}}
-.hero > .hero-center,.hero-center{z-index:5}
-/* повільний наїзд, поки людина читає перший екран */
-.hero-bg video{transform:scale(1.045);animation:heroDrift 26s ease-out forwards}
-@keyframes heroDrift{to{transform:scale(1)}}
-
-@media (prefers-reduced-motion:reduce){
-  .intro .intro-stage video,.intro .intro-stage img,.intro-name,.intro-name b,.intro-name i,.intro-rule,.intro-mark small,.grain,.hero-bg video,
-  .ny-tree .lines path,.ny-tree .swags path,.ny-tree .b.on{animation:none}
-  .ny-tree .lines path,.ny-tree .swags path{stroke-dashoffset:0}
-  .intro-snow{display:none}
-  .intro-name,.intro-name b{opacity:1;filter:none;transform:none}
-  .intro-name i{clip-path:none}
-  .intro-rule{width:min(300px,58vw)}
-  .intro-mark small{opacity:1}
-  .bar{transition:none;height:0}
-}
-
-/* ============ ЛОГОТИП ============ */
-.logo{display:flex;align-items:center;gap:clamp(9px,1vw,14px)}
-.logo-mark{width:clamp(34px,3.4vw,46px);height:auto;flex:0 0 auto;border-radius:50%;
-  box-shadow:0 6px 18px -8px rgba(11,16,38,.55);transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.04)}
-.logo-type{display:block}
-@media(max-width:1180px){.logo-mark{width:34px}}
-@media(max-width:700px){.logo-mark{width:30px}}
-
-.intro-logo{display:block;width:clamp(58px,7vw,96px);height:auto;margin:0 auto clamp(20px,2.6vw,34px);
-  border-radius:50%;opacity:0;transform:scale(.92);
-  box-shadow:0 18px 50px -18px rgba(0,0,0,.8);
-  animation:logoIn 1.6s cubic-bezier(.16,1,.3,1) .1s forwards}
-@keyframes logoIn{to{opacity:1;transform:none}}
-
-/* ============ СИНЯ ШОВКОВА ШТОРА ============
-   Складки зроблені градієнтами, а не картинкою: жодного зайвого
-   завантаження, і вони тягнуться на будь-яку висоту блока. */
-.bride-text{position:relative;isolation:isolate}
-.bride-text::before{
-  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
-  background:
-    repeating-linear-gradient(90deg,
-      rgba(255,255,255,.052) 0px,
-      rgba(255,255,255,.014) 15px,
-      rgba(0,0,0,.20) 41px,
-      rgba(255,255,255,.028) 67px,
-      rgba(255,255,255,.052) 94px),
-    repeating-linear-gradient(90deg,
-      rgba(255,255,255,.026) 0px,
-      rgba(0,0,0,.12) 33px,
-      rgba(255,255,255,.016) 79px),
-    linear-gradient(180deg,#0c1330 0%,#121b40 44%,#090f26 100%);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);
-          mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);
-}
-/* повільний полиск по тканині */
-.bride-text::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(104deg,transparent 32%,rgba(170,190,255,.10) 49%,transparent 65%);
-  background-size:280% 100%;
-  animation:silkSheen 16s ease-in-out infinite}
-@keyframes silkSheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-@media (prefers-reduced-motion:reduce){
-  .bride-text::after{animation:none}
-  .intro-logo{animation:none;opacity:1;transform:none}
-}
-
-/* ---- келих, що проступає на шторі ---- */
-.bride-glass{position:absolute;right:-3%;bottom:11%;z-index:-1;width:min(54%,470px);pointer-events:none;
-  transform:translateY(60px) scale(1.06);
-  transition:opacity 1.9s cubic-bezier(.16,1,.3,1) .25s,transform 2.1s cubic-bezier(.16,1,.3,1) .25s}
-.bride-glass.in{opacity:.95;transform:none}
-.bride-glass img{width:100%;height:auto;display:block;mix-blend-mode:screen;
-  -webkit-mask-image:radial-gradient(ellipse 82% 76% at 54% 40%,#000 42%,rgba(0,0,0,.4) 70%,transparent 93%);
-          mask-image:radial-gradient(ellipse 82% 76% at 54% 40%,#000 42%,rgba(0,0,0,.4) 70%,transparent 93%)}
-@media(max-width:820px){.bride-glass{display:none}}
-@media (prefers-reduced-motion:reduce){.bride-glass{transition:none}}
-
-/* ---- знак як SVG: колір успадковується, нічого не вантажиться ---- */
-.intro-logo{border-radius:0;aspect-ratio:1}
-.logo-mark{border-radius:0;aspect-ratio:402/262}
-.logo-mark{width:clamp(40px,4vw,54px);height:auto;flex:0 0 auto;object-fit:contain;
-  transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.logo:hover .logo-mark{transform:rotate(-6deg) scale(1.05)}
-.intro-logo{display:block;width:clamp(60px,6.4vw,92px);height:auto;
-  margin:0 auto clamp(20px,2.6vw,34px)}
-
-/* ---- келих видно й на телефоні ---- */
-@media(max-width:820px){
-  /* на телефоні показуємо одразу: поява по скролу тут не спрацьовувала,
-     а видимий келих кращий за невидимий */
-  .bride-glass{display:block;position:relative;right:auto;bottom:auto;z-index:0;
-    width:min(78%,320px);margin:26px auto 0 0;opacity:.9;transform:none}
-  .bride-glass.in{opacity:.9;transform:none}
-  .bride-glass img{mix-blend-mode:normal;
-    -webkit-mask-image:radial-gradient(ellipse 86% 80% at 50% 42%,#000 48%,rgba(0,0,0,.35) 74%,transparent 95%);
-            mask-image:radial-gradient(ellipse 86% 80% at 50% 42%,#000 48%,rgba(0,0,0,.35) 74%,transparent 95%)}
-}
-/* ---- складки шторки трохи виразніші ---- */
-.bride-text::before{opacity:1;filter:contrast(1.12)}
-
-/* ============ ДРУГИЙ БЛОК: ШТОРА З КЕЛИХОМ ============
-   Штора тут одна — та, що на фото. Намальовані градієнтом складки
-   прибрані: дві різні тканини поруч читались як наклеєний прямокутник. */
-.promise{position:relative;isolation:isolate;overflow:hidden;color:#f3efe4;background:#080c1e}
-.promise-vid{
-  position:absolute;top:0;right:-2%;height:100%;width:auto;z-index:-2;pointer-events:none;
-  object-fit:cover;
-  opacity:0;transform:scale(1.06);
-  transition:opacity 2s cubic-bezier(.16,1,.3,1) .15s,transform 2.4s cubic-bezier(.16,1,.3,1) .15s}
-.promise.shown .promise-vid{opacity:1;transform:none}
-/* затемнення: ліворуч майже глухе під текст, праворуч ледь помітне,
-   щоб скло лишалось світлим */
-.promise::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:
-    linear-gradient(100deg,#080c1e 0%,rgba(8,12,30,.94) 34%,rgba(8,12,30,.6) 58%,rgba(8,12,30,.26) 78%,rgba(8,12,30,.42) 100%),
-    linear-gradient(180deg,rgba(8,12,30,.55) 0%,transparent 18%,transparent 78%,rgba(8,12,30,.7) 100%)}
-
-.promise .eyebrow{color:#e0c48a}
-.promise .manifesto{color:#f6f2e8}
-.promise .manifesto em{color:#e8d7af}
-.promise .manifesto .w{opacity:.17}
-.promise .manifesto .w.on{opacity:1}
-.promise .orbit-note{color:rgba(238,241,251,.78)}
-
-/* ряд підрядників лежить на фото, тож під ним своя підкладка */
-.promise .chain{background:#fff;border-color:rgba(11,16,38,.12);border-radius:3px;overflow:hidden;
-  background:rgba(8,12,30,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
-  border-radius:3px}
-.promise .chain li{border-color:rgba(11,16,38,.1)}
-.promise .chain li:hover{background:rgba(11,16,38,.04)}
-.promise .chain-ic{filter:drop-shadow(0 8px 18px rgba(11,16,38,.22))}
-.promise .chain b{color:var(--ink)}
-
-@media(min-width:1000px){
-  .promise .manifesto{max-width:min(1250px,64%)}
-  .promise .orbit-note{max-width:48em}
-}
-@media(max-width:999px){
-  /* на вузькому екрані фото стає вертикальним тлом угорі блока */
-  /* на телефоні показуємо одразу, без очікування появи:
-     поява по скролу тут спрацьовувала через раз */
-  .promise-vid{right:0;width:100%;object-position:center 12%;
-    opacity:.85;transform:none;transition:none}
-  .promise.shown .promise-vid{opacity:.85}
-  .promise .chain{background:#fff}
-  .promise .chain b{color:var(--ink)}
-  .promise::after{background:
-    linear-gradient(180deg,rgba(8,12,30,.72) 0%,rgba(8,12,30,.86) 38%,rgba(8,12,30,.95) 70%,#080c1e 100%)}
-}
-@media (prefers-reduced-motion:reduce){
-  .promise-vid{transition:none;opacity:1;transform:none}
-}
-
-/* ============ НОВОРІЧНИЙ КОРПОРАТИВ ============
-   Ніч і шампань у сайта вже є — новорічність даємо гірляндою вгорі,
-   теплим золотом в акцентах і дрібними вогниками, що повільно падають. */
-.ny{position:relative;isolation:isolate;overflow:hidden;background:#070b1c;color:#f3efe4;
-  padding-block:clamp(72px,8vw,120px) clamp(64px,7vw,104px)}
-.ny::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
-  background:
-    radial-gradient(62% 48% at 80% 8%,rgba(217,178,106,.17),transparent 68%),
-    radial-gradient(52% 44% at 12% 92%,rgba(74,109,223,.20),transparent 72%),
-    linear-gradient(180deg,#070b1c 0%,#0b1230 52%,#060a18 100%)}
-.ny-snow{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;opacity:.75}
-/* гірлянда: нитка з вогниками вздовж верхнього краю */
-.ny-garland{position:absolute;left:0;right:0;top:0;height:3px;z-index:0;pointer-events:none;
-  background:
-    repeating-linear-gradient(90deg,
-      rgba(217,178,106,.95) 0 7px, rgba(217,178,106,0) 7px 46px),
-    linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
-  filter:drop-shadow(0 0 7px rgba(217,178,106,.75));
-  animation:garland 3.6s ease-in-out infinite}
-@keyframes garland{0%,100%{opacity:.6}50%{opacity:1}}
-.ny-in{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(34px,4vw,54px)}
-
-.ny-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:start}
-.ny-fir{display:block;width:clamp(58px,5.2vw,78px);height:auto;margin:0 0 clamp(14px,1.6vw,20px);overflow:visible}
-.ny-fir .f-l path{fill:none;stroke:#e0c48a;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.ny-fir .f-s path{fill:none;stroke:rgba(224,196,138,.38);stroke-width:1.1;stroke-linecap:round}
-.ny-fir .f-b circle{fill:#ffeec6;animation:firGlow 3.2s ease-in-out infinite}
-.ny-fir .f-b circle:nth-child(2){animation-delay:.4s}
-.ny-fir .f-b circle:nth-child(3){animation-delay:.8s}
-.ny-fir .f-b circle:nth-child(4){animation-delay:1.2s}
-.ny-fir .f-b circle:nth-child(5){animation-delay:1.6s}
-.ny-fir .f-b circle:nth-child(6){animation-delay:2s}
-.ny-fir .f-b circle:nth-child(7){animation-delay:2.4s}
-.ny-fir .f-b circle:nth-child(8){animation-delay:2.8s}
-.ny-fir .f-st{fill:#fff;animation:firGlow 4s ease-in-out .6s infinite}
-@keyframes firGlow{0%,100%{opacity:1}50%{opacity:.4}}
-@media (prefers-reduced-motion:reduce){.ny-fir .f-b circle,.ny-fir .f-st{animation:none}}
-.ny .eyebrow{color:#e0c48a}
-.ny .display{color:#f6f2e8;font-size:clamp(30px,5vw,70px)}
-.ny .display em{color:#e0c48a}
-.ny-lead{margin-top:clamp(18px,2vw,26px);max-width:54ch;font-size:clamp(15px,1.5vw,17px);
-  line-height:1.72;color:rgba(238,241,251,.8)}
-
-.ny-count{display:flex;flex-direction:column;align-items:center;gap:4px;
-  padding:clamp(16px,2vw,24px) clamp(16px,2.4vw,32px);
-  border:1px solid rgba(216,176,106,.75);border-radius:4px;white-space:nowrap;
-  background:
-    radial-gradient(120% 140% at 50% 0%,rgba(216,176,106,.22) 0%,rgba(216,176,106,.05) 60%,transparent 100%),
-    linear-gradient(180deg,rgba(10,15,36,.5),rgba(7,11,28,.75));
-  box-shadow:0 0 0 1px rgba(216,176,106,.12) inset,0 18px 46px -22px rgba(216,176,106,.5)}
-.ny-count-lbl{font:700 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#f0d9a8}
-.ny-clock{display:flex;align-items:flex-start;justify-content:space-between;
-  gap:clamp(2px,.6vw,10px);margin-top:12px;width:100%}
-.ny-u{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;flex:1 1 0}
-.ny-u b{font-family:var(--serif);font-weight:500;font-size:clamp(30px,8vw,56px);line-height:1;
-  color:#f3dfb2;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
-  text-shadow:0 0 22px rgba(216,176,106,.55)}
-.ny-u i{font:600 8px/1 var(--sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;
-  color:rgba(240,217,168,.75);white-space:nowrap}
-.ny-sep{font-family:var(--serif);font-size:clamp(22px,5.6vw,40px);line-height:1.15;
-  color:rgba(216,176,106,.55);flex:0 0 auto;
-  animation:nyTick 1s steps(1) infinite}
-@keyframes nyTick{0%,49%{opacity:1}50%,100%{opacity:.2}}
-.ny-count b{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.4vw,76px);line-height:1.04;
-  color:#f0dcb0;font-variant-numeric:tabular-nums}
-.ny-count-sub{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#cdb482}
-
-.ny-grid{list-style:none;margin:0;padding:0;display:grid;gap:1px;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
-.ny-grid li{background:#080d20;padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:9px;
-  min-width:0;transition:background .45s}
-.ny-grid li:hover{background:#0c1430}
-.ny-grid b{font-family:var(--serif);font-weight:500;font-size:clamp(14px,1.35vw,16.5px);line-height:1.3;
-  text-transform:uppercase;letter-spacing:.13em;color:#f6f2e8}
-.ny-grid span{font-size:13.5px;line-height:1.64;color:rgba(238,241,251,.7)}
-
-.ny-foot{display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center;justify-content:space-between}
-.ny-dates{display:flex;align-items:flex-start;gap:11px;max-width:58ch;
-  font-size:14.5px;line-height:1.65;color:rgba(238,241,251,.82)}
-.ny-dates i{width:7px;height:7px;border-radius:50%;flex:0 0 auto;margin-top:7px;background:#e0c48a;
-  box-shadow:0 0 11px rgba(224,196,138,.9);animation:garland 2.4s ease-in-out infinite}
-.ny-cta{flex:0 0 auto}
-
-@media(max-width:1000px){.ny-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){
-  .ny-head{grid-template-columns:1fr}
-  .ny-count{align-self:stretch;width:100%}
-  .ny-count-lbl{align-self:flex-start}
-}
-@media(max-width:560px){.ny-grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){
-  .ny-garland,.ny-dates i{animation:none}
-  .ny-snow{display:none}
-}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%234a6ddf' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M43.6 24.2A15 15 0 1 0 43.6 43.8H47.4V34.6H37.6'/%3E%3Cellipse cx='32' cy='34' rx='28.5' ry='10.5' transform='rotate(-21 32 34)' stroke-width='2.4'/%3E%3C/g%3E%3Ccircle cx='58.4' cy='23.6' r='3.4' fill='%234a6ddf'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322317a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23df7fa6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2238%22%20fill%3D%22%23fff%22%3EG%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://ouranus4.github.io/gravity-moments/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
@@ -1411,9 +937,9 @@ html.lit .bar{height:0}
 <meta property="og:title" content="Gravity Moments — організація подій під ключ">
 <meta property="og:description" content="Організація весіль, корпоративів, ювілеїв і приватних подій під ключ. Прямі контакти з артистами, площадками й підрядниками. Київ і вся Україна.">
 <meta property="og:url" content="https://ouranus4.github.io/gravity-moments/">
-<meta property="og:image" content="https://ouranus4.github.io/gravity-moments/img/s/px_lw_23.webp">
+<meta property="og:image" content="https://ouranus4.github.io/gravity-moments/img/s/px_lw_23.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1026">
+<meta name="theme-color" content="#4e8ece">
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="demo.js" defer></script><!-- захист від копіювання -->
 </head>
@@ -1421,24 +947,23 @@ html.lit .bar{height:0}
 <div class="cursor" id="cursor"></div><div class="cursor-ring" id="ring"><span>Дивитись</span></div>
 
 <div class="intro" id="loader" aria-hidden="true">
-  <div class="intro-stage" id="introStage"><video id="introVid" autoplay muted playsinline webkit-playsinline preload="auto" poster="video/tree-poster.jpg" width="1080" height="1920" disablepictureinpicture><source src="video/tree.mp4" type="video/mp4"></video></div>
-  <span class="grain" aria-hidden="true"></span>
-  <div class="intro-snow" id="introSnow" aria-hidden="true"></div>
-  <div class="intro-mark">
-    <img class="intro-logo" src="img/logo.webp" alt="Gravity Moments" width="512" height="512">
-    <span class="intro-name"><b>Gravity</b><i>Moments</i></span>
-    <span class="intro-rule"></span>
-    <small>організація подій</small>
+  <div class="intro-frame" id="introFrame"><img src="img/s/t_px_lw_23.jpg" alt="" class=on><img src="img/s/t_px_wd_17.jpg" alt=""><img src="img/s/t_px_lw_19.jpg" alt=""><img src="img/s/t_px_lw_17.jpg" alt=""><img src="img/s/t_px_gr_14.jpg" alt=""><img src="img/s/t_px_wd_11.jpg" alt=""><img src="img/s/t_conf_17.jpg" alt=""><img src="img/s/t_px_lw_21.jpg" alt=""><img src="img/s/t_px_lw_26.jpg" alt=""><img src="img/s/t_px_wd_13.jpg" alt=""></div>
+  <div class="intro-stage"><img src="video/hero.jpg" alt=""></div>
+  <p class="intro-word">моменти, які памʼятають</p>
+  <div class="intro-bar"><i></i></div>
+  <div class="intro-ui">
+    <div class="intro-top"><div class="intro-brand"><b>Gravity</b><i>Moments</i><small>організація подій</small></div><span>Весілля · корпоративи · ювілеї</span></div>
+    <div class="intro-bot"><div class="intro-count" id="count">0<sup>%</sup></div><span>Київ — вся Україна · 2026</span></div>
   </div>
 </div>
 
 <!-- NAV -->
 <header class="nav" id="nav">
-  <a href="#top" class="logo"><img class="logo-mark" src="img/logo-mark.webp" alt="" width="402" height="262"><span class="logo-type"><b>Gravity</b><i>Moments</i><small>організація подій</small></span></a>
+  <a href="#top" class="logo"><b>Gravity</b><i>Moments</i><small>організація подій</small></a>
   <nav class="nav-links">
-    <a href="#ny">Корпоративи</a>
+    <a href="#events">Свята</a>
     <a href="#stars">Зірки</a>
-    <a href="#showreel">Відео з подій</a>
+    <a href="#gallery">Галерея</a>
     <a href="#how">Як працюємо</a>
     <a href="#about">Про Марину</a>
     <a href="#contact">Контакти</a>
@@ -1457,58 +982,27 @@ html.lit .bar{height:0}
 </div>
 
 <!-- HERO -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="gi-cal" viewBox="0 0 24 24"><rect x="3.2" y="5" width="17.6" height="16" rx="2.4"/><path d="M3.2 10h17.6"/><path d="M8 2.6v4M16 2.6v4"/><path d="M7.6 14.2h3v3h-3z"/></symbol>
-<symbol id="gi-mic" viewBox="0 0 24 24"><rect x="9" y="2.4" width="6" height="11" rx="3"/><path d="M5.4 11a6.6 6.6 0 0 0 13.2 0"/><path d="M12 17.6V21"/><path d="M8.4 21h7.2"/></symbol>
-<symbol id="gi-venue" viewBox="0 0 24 24"><path d="M3.4 21V10.4L12 3.4l8.6 7V21"/><path d="M9.2 21v-6.2h5.6V21"/><path d="M1.8 21h20.4"/></symbol>
-<symbol id="gi-decor" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="2.3"/><path d="M12 6.3c0-2 1-3.3 2.6-3.3S17 4.6 15.5 6.6"/><path d="M12 6.3c0-2-1-3.3-2.6-3.3S7 4.6 8.5 6.6"/><path d="M14.3 8.6c2 0 3.3 1 3.3 2.6s-1.9 2.4-3.4.9"/><path d="M9.7 8.6c-2 0-3.3 1-3.3 2.6s1.9 2.4 3.4.9"/><path d="M12 10.9V21"/></symbol>
-<symbol id="gi-light" viewBox="0 0 24 24"><path d="M12 2.6v3.2"/><path d="M5.2 5.2l2.2 2.2M18.8 5.2l-2.2 2.2"/><circle cx="12" cy="11.4" r="3.4"/><path d="M8.6 21.4l3.4-6.6 3.4 6.6z"/></symbol>
-<symbol id="gi-cater" viewBox="0 0 24 24"><path d="M7 2.8h10l-1.3 6.1a3.9 3.9 0 0 1-7.4 0z"/><path d="M12 14.6V21"/><path d="M8.4 21h7.2"/></symbol>
-
-<symbol id="gi-brief" viewBox="0 0 24 24"><path d="M8.6 3.4h6.8l4 4v13.2H4.6V3.4z" fill="none"/><path d="M15.4 3.4v4h4"/><path d="M8.4 12.4h7.2M8.4 16h5"/></symbol>
-<symbol id="gi-plan" viewBox="0 0 24 24"><rect x="3.2" y="4.6" width="17.6" height="16.4" rx="2.4"/><path d="M3.2 9.6h17.6"/><path d="M8 2.6v4M16 2.6v4"/><path d="M8.2 14.2l2 2 4-4.2"/></symbol>
-<symbol id="gi-deal" viewBox="0 0 24 24"><path d="M3 11.4l4-4.4 4.6 1.6 1.8-1.4 4 1 3.6 3.2"/><path d="M12.4 17.6l-2 1.8-2-2.2-2-1.8"/><path d="M21 11.8l-4.4 5-3.4-3"/></symbol>
-<symbol id="gi-day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.6 2.2"/></symbol>
-<symbol id="gi-host" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.2.8-4.5 4.3 1.1 6.1L12 16.8 6.5 19.6l1.1-6.1L3.1 9.2l6.2-.8z"/></symbol>
-</defs></svg>
 <section class="hero" id="top">
-  <div class="hero-crest" aria-hidden="true">
-    <img class="hero-crest-logo" src="img/logo.webp" alt="" width="460" height="460">
-    <span class="hero-crest-name"><b>Gravity</b><i>Moments</i></span>
-  </div>
+  <div class="hero-bg" aria-hidden="true"><video src="video/hero.mp4" poster="video/hero.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
   <div class="hero-veil"></div>
-  <span class="grain" aria-hidden="true"></span>
-  <span class="vig" aria-hidden="true"></span>
-  <span class="bar bar-t" aria-hidden="true"></span>
-  <span class="bar bar-b" aria-hidden="true"></span>
   <div class="hero-center">
-    <p class="hero-eyebrow"><i></i>Новорічні корпоративи 2026/27 · Київ</p>
+    <p class="hero-eyebrow"><i></i>Gravity Moments · Київ і вся Україна</p>
     <h1><span class="line"><span>Створюємо моменти,</span></span><span class="line"><span><em>які памʼятають усе життя</em></span></span></h1>
-    <p class="hero-lead">Новорічні корпоративи під ключ: площадка, кейтеринг, програма, артисти й усі документи для бухгалтерії. Весілля, ювілеї та приватні вечірки — теж ми.</p>
+    <p class="hero-lead">Весілля, новорічні корпоративи, ювілеї та приватні вечірки під ключ. Прямі контакти з артистами й підрядниками — тому зірка на вашому святі реальніша, ніж здається.</p>
     <div class="hero-cta">
-      <button type="button" class="btn-primary" data-book><svg class="btn-ic" aria-hidden="true"><use href="#gi-cal"/></svg>Забронювати дату <span>→</span></button>
-      <a href="#contact" class="btn-ghost">Безкоштовна консультація</a>
+      <a href="#stars" class="btn-primary">Зірки на ваше свято <span>→</span></a>
+      <a href="#gallery" class="btn-ghost">Дивитись свята</a>
     </div>
-    <div class="hero-sign">
-      <img class="hero-face" src="img/marina-face.webp" alt="Марина Філіпенко" width="420" height="420">
-      <div class="hero-sign-txt">
-        <b>Марина Філіпенко</b>
-        <span>засновниця Gravity Moments · MedOrion Awards · Business GRAVITY</span>
-        <ul class="hero-cred">
-          <li><i>15</i> років в організації подій</li>
-          <li>Артисти й зірки шоубізнесу — <i>напряму</i>, без посередників</li>
-        </ul>
-      </div>
-    </div>
+    <p class="hero-sign"><b>Марина Філіпенко</b><span>засновниця Gravity Moments · MedOrion Awards · Business GRAVITY</span></p>
   </div>
-  <div class="hero-foot"><span>Новорічні корпоративи · Весілля · Ювілеї · Відкриття</span><span class="scroll-hint">Гортайте <i></i></span></div>
+  <div class="hero-foot"><span>Весілля · Новорічні корпоративи · Ювілеї · Відкриття</span><span class="scroll-hint">Гортайте <i></i></span></div>
 </section>
-<button type="button" class="fab" id="fab" data-book><svg class="fab-ic" aria-hidden="true"><use href="#gi-cal"/></svg>Забронювати дату заходу</button>
+<button type="button" class="fab" id="fab" data-book>Забронювати дату</button>
 
 <div class="lb" id="lb" aria-hidden="true"><img alt=""><button class="lb-x" aria-label="Закрити">×</button><button class="lb-p" aria-label="Попереднє">←</button><button class="lb-n" aria-label="Наступне">→</button><div class="lb-count"></div></div>
 
 <dialog class="dlg" id="bookDlg" aria-labelledby="dlgTitle">
-  <div class="dlg-img"><img src="img/s/table_06.webp" alt="" loading="lazy"></div>
+  <div class="dlg-img"><img src="img/s/table_06.jpg" alt="" loading="lazy"></div>
   <div class="dlg-body">
     <button type="button" class="dlg-close" data-close aria-label="Закрити">×</button>
     <p class="eyebrow">Заявка</p>
@@ -1516,13 +1010,12 @@ html.lit .bar{height:0}
     <p class="dlg-sub">Кілька деталей — і Марина повернеться з планом під ваш формат. Відповідаємо того ж дня.</p>
     <form class="dlg-form" id="book">
       <label><span>Подія</span>
-        <select name="type"><option>Новорічний корпоратив</option><option>Корпоратив</option><option>Весілля</option><option>Ювілей</option><option>День народження</option><option>Заручини</option><option>Гендер-паті</option><option>Відкриття бутика</option><option>Приватна вечірка</option></select></label>
+        <select name="type"><option>Весілля</option><option>Корпоратив</option><option>Ювілей</option><option>День народження</option><option>Заручини</option><option>Гендер-паті</option><option>Відкриття бутика</option><option>Приватна вечірка</option></select></label>
       <label><span>Дата</span><input type="date" name="date"></label>
       <label><span>Гостей</span>
-        <select name="guests"><option>до 30</option><option selected>30–80</option><option>80–150</option><option>150–300</option><option>300+</option></select></label>
+        <select name="guests"><option>до 30</option><option selected>30–80</option><option>80–150</option><option>150+</option></select></label>
       <label><span>Послуга</span>
         <select name="svc"><option>Повна організація під ключ</option><option>Координація дня</option><option>Тільки підрядники й координація</option><option>Ще не знаю</option></select></label>
-      <label><span>Компанія</span><input type="text" name="company" placeholder="Назва або «приватна подія»"></label>
       <label class="full"><span>Ваше ім’я</span><input type="text" name="name" autocomplete="given-name" placeholder="Як до вас звертатися"></label>
       <button type="submit">Надіслати заявку <span>→</span></button>
     </form>
@@ -1530,75 +1023,48 @@ html.lit .bar{height:0}
   </div>
 </dialog>
 
-<!-- НОВОРІЧНІ КОРПОРАТИВИ -->
-<section class="ny" id="ny">
-  <canvas class="ny-snow" id="nySnow" aria-hidden="true"></canvas>
-  <div class="wrap ny-in">
-    <div class="ny-head">
-      <div>
-        <p class="eyebrow reveal">Сезон 2026/27</p>
-        <h2 class="display reveal">Новорічний корпоратив<br><em>під ключ</em></h2>
-        <p class="ny-lead reveal">Ви надсилаєте кількість людей і бюджет — ми повертаємось із площадкою, програмою та кошторисом, який прийме бухгалтерія. Решту закриваємо самі.</p>
-      </div>
-      <div class="ny-count reveal" id="nyCount">
-        <span class="ny-count-lbl">До Нового року</span>
-        <div class="ny-clock" role="timer" aria-live="off">
-          <span class="ny-u"><b id="nyD">—</b><i id="nyDw">днів</i></span>
-          <span class="ny-sep">:</span>
-          <span class="ny-u"><b id="nyH">—</b><i>годин</i></span>
-          <span class="ny-sep">:</span>
-          <span class="ny-u"><b id="nyM">—</b><i>хвилин</i></span>
-          <span class="ny-sep">:</span>
-          <span class="ny-u ny-s"><b id="nyS">—</b><i>секунд</i></span>
-        </div>
-      </div>
-    </div>
-
-    <ul class="ny-grid">
-      <li class="reveal"><b>Площадка на вашу кількість</b><span>Ресторан, лофт або заміський комплекс під 30, 150 чи 400 людей. Перевіряємо звук, підʼїзд і що саме входить в оренду.</span></li>
-      <li class="reveal"><b>Документи й безготівка</b><span>Договір, рахунок, акт. Працюємо з ФОП і ТОВ. Кошторис по рядках — у вигляді, який не доведеться переписувати для бухгалтерії.</span></li>
-      <li class="reveal"><b>Програма під компанію</b><span>Ведучий говорить про вашу команду, а не загальні тости. Нагородження співробітників, підсумки року, інтерактив замість конкурсів.</span></li>
-      <li class="reveal"><b>Артисти й шоу</b><span>Від кавер-гурту до хедлайнера. Гонорар платите артисту напряму, без нашої націнки — ми домовляємось і закриваємо райдер.</span></li>
-      <li class="reveal"><b>Таймінг робочого дня</b><span>Коли люди виходять з офісу, коли фуршет, коли офіційна частина, коли трансфер додому. Розписано по годинах заздалегідь.</span></li>
-      <li class="reveal"><b>Координація на місці</b><span>Весь вечір поруч людина, яка вирішує питання. Керівництву не треба нічого контролювати — воно теж гість.</span></li>
-    </ul>
-
-    <div class="ny-foot reveal">
-      <p class="ny-dates"><i aria-hidden="true"></i>На грудень лишились окремі будні дати. Корпоративи на січень–лютий беремо спокійно — і це помітно дешевше.</p>
-      <button type="button" class="btn-primary ny-cta" data-book>Порахувати корпоратив <span>&rarr;</span></button>
-    </div>
-  </div>
-</section>
-
 <!-- PROMISE -->
 <section class="promise wrap" id="how">
   <p class="eyebrow">Як ми працюємо</p>
-  <p class="manifesto" id="manifesto">Ми беремо подію під ключ — <em>щоб ви просто святкували.</em></p>
+  <p class="manifesto" id="manifesto">Ми не перепродаємо підрядників — <em>усі вони наші прямі контакти.</em></p>
 
-  <ul class="chain reveal">
-    <li><img class="chain-ic" src="img/ic/venue.webp" alt="" loading="lazy" width="420" height="420"><b>Площадки</b></li>
-    <li><img class="chain-ic" src="img/ic/artist.webp" alt="" loading="lazy" width="420" height="420"><b>Артисти</b></li>
-    <li><img class="chain-ic" src="img/ic/decor.webp" alt="" loading="lazy" width="420" height="420"><b>Декоратори</b></li>
-    <li><img class="chain-ic" src="img/ic/tech.webp" alt="" loading="lazy" width="420" height="420"><b>Техніка</b></li>
-    <li><img class="chain-ic" src="img/ic/catering.webp" alt="" loading="lazy" width="420" height="420"><b>Кейтеринг</b></li>
-    <li><img class="chain-ic" src="img/ic/host.webp" alt="" loading="lazy" width="420" height="420"><b>Ведучі</b></li>
-  </ul>
-  <p class="orbit-note reveal">Площадки, артисти, декор, техніка, кейтеринг і ведучі — усе це ми збираємо й тримаємо самі. Вам не треба нікому дзвонити, нічого звіряти й нічого контролювати.</p>
+  <div class="orbit reveal">
+    <span class="orbit-ring"></span>
+    <span class="orbit-ring r2"></span>
+    <span class="orbit-core"><b>Gravity</b><i>Moments</i></span>
+    <span class="orb" style="--a:-90deg"><em>Артисти</em></span>
+    <span class="orb" style="--a:-30deg"><em>Площадки</em></span>
+    <span class="orb" style="--a:30deg"><em>Декоратори</em></span>
+    <span class="orb" style="--a:90deg"><em>Техніка</em></span>
+    <span class="orb" style="--a:150deg"><em>Кейтеринг</em></span>
+    <span class="orb" style="--a:210deg"><em>Ведучі</em></span>
+  </div>
+  <p class="orbit-note reveal">Ланцюга посередників між вами й виконавцем просто немає — тому ми одразу кажемо, що реально зробити саме на вашу дату.</p>
+  <div class="pillars">
+    <div class="pillar reveal"><i>01</i><h3>Бриф</h3><p>45 хвилин розмови: привід, дата, кількість гостей, що обовʼязково має бути і чого бути не повинно.</p></div>
+    <div class="pillar reveal"><i>02</i><h3>План події</h3><p>Протягом трьох днів ви отримуєте готовий план: локація, декор, техніка, артисти й таймінг дня.</p></div>
+    <div class="pillar reveal"><i>03</i><h3>Підрядники й договори</h3><p>Ми домовляємось, тримаємо дати й закриваємо райдери. Ви бачите кожен рахунок і кожну умову.</p></div>
+    <div class="pillar reveal"><i>04</i><h3>День події</h3><p>Координація на місці від монтажу до вивозу. Ваша задача цього дня — бути гостем на власному святі.</p></div>
+  </div>
 </section>
 
+<!-- BAND -->
+<div class="band" aria-hidden="true">
+  <div class="band-row b"><div><span>весілля</span><span>корпоративи</span><span>ювілеї</span><span>заручини</span><span>гендер паті</span><span>відкриття</span><span>весілля</span><span>корпоративи</span><span>ювілеї</span><span>заручини</span><span>гендер паті</span><span>відкриття</span></div></div>
+  <div class="band-row a"><div><span>Зірки на ваше свято</span><span>Новорічні корпоративи</span><span>Під ключ</span><span>Зірки на ваше свято</span><span>Новорічні корпоративи</span><span>Під ключ</span></div></div>
+</div>
 
 <!-- SHOWREEL -->
-<section class="reels wrap" id="showreel">
-  <div class="reels-head">
-    <div class="reveal">
+<section class="reel3" id="showreel">
+  <div class="reel3-stick">
+    <div class="reel3-head">
       <p class="eyebrow">Відео з подій</p>
       <h2>Вечори, які<br><em>виглядають ось так</em></h2>
     </div>
-    <p class="reels-note reveal">Зняте на реальних подіях. Натисніть на кадр, щоб зупинити, або на динамік — щоб почути зал.</p>
-  </div>
-  <div class="reels-row two">
-    <div class="phone reveal"><span class="lbl">Гала-вечеря</span><video src="video/gala.mp4" poster="video/gala.webp" muted loop playsinline preload="none"></video><button class="snd" aria-label="Увімкнути звук">🔇</button></div>
-    <div class="phone low reveal"><span class="lbl">Артист і зал</span><video src="video/gravity.mp4" poster="video/gravity.webp" muted loop playsinline preload="none"></video><button class="snd" aria-label="Увімкнути звук">🔇</button></div>
+    <div class="r3"><video src="video/soloha.mp4" poster="video/soloha.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+    <div class="r3"><video src="video/gala.mp4" poster="video/gala.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+    <div class="r3"><video src="video/singer.mp4" poster="video/singer.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+    <div class="reel3-cap"><b>Зал, сцена, <em>і той самий момент</em></b><span>Гала-вечеря · артисти · фінал</span></div>
   </div>
 </section>
 
@@ -1606,12 +1072,12 @@ html.lit .bar{height:0}
 <section class="about wrap" id="about">
   <div class="about-head">
     <h2 class="display reveal">Хто<span class="l2"><em>організовує</em></span></h2>
-    <p class="about-lead reveal">Марина Філіпенко — пʼятнадцять років в організації подій. Засновниця премії MedOrion Awards і бізнес-проєкту Business GRAVITY, організаторка закритих клубів для підприємців.</p>
+    <p class="about-lead reveal">Марина Філіпенко — засновниця премії MedOrion Awards і бізнес-проєкту Business GRAVITY, організаторка закритих клубів для підприємців.</p>
   </div>
 
   <div class="about-grid">
     <div>
-      <div class="oval about-oval reveal"><img src="img/marina-half.webp" alt="Марина Філіпенко" loading="lazy"></div>
+      <div class="oval about-oval reveal"><img src="img/marina-half.jpg" alt="Марина Філіпенко" loading="lazy"></div>
       <div class="sign"><span>Founder<br>&amp; event producer</span><span>Марина Філіпенко</span></div>
     </div>
     <div class="about-text reveal">
@@ -1620,37 +1086,86 @@ html.lit .bar{height:0}
       <p>І чому ми кажемо прямо, що вийде, а що ні: коли плануєш повертатись до цих підрядників наступного року, обіцяти неможливе немає жодного сенсу.</p>
       <p class="principle">«Я беру на себе все, що між ідеєю і першим тостом. Вам лишається прийти красивою і святкувати».</p>
     </div>
-    <div class="oval about-small reveal"><img src="img/marina3.webp" alt="Марина Філіпенко з нагородою Business GRAVITY Awards" loading="lazy"></div>
+    <div class="oval about-small reveal"><img src="img/marina3.jpg" alt="Марина Філіпенко з нагородою Business GRAVITY Awards" loading="lazy"></div>
   </div>
 
+  <div class="stats">
+    <div class="stat reveal"><b>10</b><span>форматів подій</span></div>
+    <div class="stat reveal"><b>4</b><span>кроки від ідеї до свята</span></div>
+    <div class="stat reveal"><b>3</b><span>дні на план події</span></div>
+    <div class="stat reveal"><b>24/7</b><span>на звʼязку</span></div>
+  </div>
 </section>
 
 <!-- BRIDE MORNING -->
 <section class="bride" id="budget">
   <div class="bride-stick">
     <div class="bride-media">
-      <video data-src="video/gala2.mp4" poster="video/gala2.webp" muted loop playsinline autoplay preload="none" aria-label="Церемонія Business GRAVITY"></video>
+      <img src="img/s/px_lw_23.jpg" alt="Зал у квітах" loading="lazy">
       <span class="stamp">Під ключ</span>
     </div>
     <div class="bride-text">
       <p class="eyebrow">Що ми беремо на себе</p>
       <h2>Вам лишається <em>лише святкувати</em></h2>
-      <p>Ви приходите на готове. Усе, що між ідеєю і першим тостом, — наша робота: домовитись, перевірити, привезти, зібрати і простежити, щоб усе сталося вчасно. Навіть якщо ви вже обрали ресторан самі — підкажемо, що варто врахувати до підписання.</p>
+      <p>Ви приходите на готове. Усе, що між ідеєю і першим тостом, — наша робота: домовитись, перевірити, привезти, зібрати і простежити, щоб усе сталося вчасно.</p>
       <ol class="bride-steps" id="brideSteps">
         <li><b>01</b>Локація, підрядники, договори й дати</li>
         <li><b>02</b>Декор, флористика, світло і сцена</li>
         <li><b>03</b>Кейтеринг, бар і розсадка гостей</li>
         <li><b>04</b>Артисти, ведучий і шоу-програма</li>
         <li><b>05</b>Координація дня — від монтажу до вивозу</li>
-        <li><b>06</b>Консультація по ресторану й локації: звук, підʼїзд, що входить в оренду</li>
       </ol>
-      <p class="gm-note">Хочете подивитись, як це виглядає на практиці —.</p>
+      <p class="gm-note">Хочете подивитись, як це виглядає на практиці — <a href="#gallery">гортайте галерею</a>.</p>
     </div>
   </div>
 </section>
 
+<!-- EVENTS -->
+<section class="events wrap" id="events">
+  <div class="events-head">
+    <h2 class="display reveal">Свята,<br><em>які ми робимо</em></h2>
+    <p class="reveal">Від камерної вечері на двадцять осіб до новорічного корпоративу з хедлайнером. Наведіть — побачите, як це виглядає.</p>
+  </div>
+  <ul class="ev-list">
+    <li class="ev" data-img="img/s/t_px_lw_23.jpg"><span class="n">01</span><h3>Весілля</h3><span class="ev-sub">церемонія · банкет · перший танець</span><span class="arr">↗</span></li>
+    <li class="ev" data-img="img/s/t_px_ny_12.jpg"><span class="n">02</span><h3>Новорічний корпоратив</h3><span class="ev-sub">груднева класика з хедлайнером</span><span class="arr">↗</span></li>
+    <li class="ev" data-img="img/s/t_px_lw_19.jpg"><span class="n">03</span><h3>Корпоратив</h3><span class="ev-sub">від фуршету до конференції</span><span class="arr">↗</span></li>
+    <li class="ev" data-img="img/s/t_ball_02.jpg"><span class="n">04</span><h3>Ювілей</h3><span class="ev-sub">вечір, де головний герой справді головний</span><span class="arr">↗</span></li>
+    <li class="ev" data-img="img/s/t_px_wd_11.jpg"><span class="n">05</span><h3>День народження</h3><span class="ev-sub">камерна вечеря або свято на 150</span><span class="arr">↗</span></li>
+    <li class="ev" data-img="img/s/t_px_gr_14.jpg"><span class="n">06</span><h3>Гендер-паті</h3><span class="ev-sub">один кадр, заради якого все</span><span class="arr">↗</span></li>
+    <li class="ev" data-img="img/s/t_table_06.jpg"><span class="n">07</span><h3>Заручини</h3><span class="ev-sub">вечеря, на якій звучить одне питання</span><span class="arr">↗</span></li>
+    <li class="ev" data-img="img/s/t_champ_08.jpg"><span class="n">08</span><h3>Відкриття</h3><span class="ev-sub">подія, яку знімають і переказують</span><span class="arr">↗</span></li>
+    <li class="ev" data-img="img/s/t_stage_11.jpg"><span class="n">09</span><h3>Приватна вечірка</h3><span class="ev-sub">закритий формат без зайвих очей</span><span class="arr">↗</span></li>
+    <li class="ev" data-img="img/s/t_table_10.jpg"><span class="n">10</span><h3>Дівич-вечір</h3><span class="ev-sub">компанія, стіл і жодної анімації</span><span class="arr">↗</span></li>
+  </ul>
+  <div class="ev-thumb" id="evThumb"><img alt=""></div>
+</section>
 
 <!-- SHOWCASE -->
+<section class="show" id="show">
+  <div class="show-stick">
+    <div class="show-head">
+      <h2 class="display">Як це<br><em>виглядає</em></h2>
+      <span class="show-count"><span id="showNum">01</span> / 13</span>
+    </div>
+    <div class="show-track" id="showTrack">
+      <figure class="card t wipe"><img data-lb src="img/s/lux_14.jpg" alt="Люстри й свічки" loading="lazy"><figcaption><span>Локація</span><b>Люстри й свічки</b></figcaption></figure>
+      <figure class="card t wipe"><img data-lb src="img/s/px_lw_19.jpg" alt="Золоті канделябри" loading="lazy"><figcaption><span>Декор</span><b>Золоті канделябри</b></figcaption></figure>
+      <figure class="card quote-card"><p>Найкраще свято — те, на якому господар <em>жодного разу</em> не подивився на годинник.</p><small>Gravity Moments</small></figure>
+      <figure class="card t wipe"><img data-lb src="img/s/px_wd_11.jpg" alt="Красива сервіровка" loading="lazy"><figcaption><span>Сервіровка</span><b>Красива сервіровка</b></figcaption></figure>
+      <figure class="card t wipe"><img data-lb src="img/s/px_lw_23.jpg" alt="Зала у квітах" loading="lazy"><figcaption><span>Зал</span><b>Зала у квітах</b></figcaption></figure>
+      <figure class="card t wipe"><img data-lb src="img/s/px_wd_17.jpg" alt="Квітуче дерево над столами" loading="lazy"><figcaption><span>Флористика</span><b>Квітуче дерево над столами</b></figcaption></figure>
+      <figure class="card w wipe"><img data-lb src="img/s/px_lw_17.jpg" alt="Довгий стіл під квітами" loading="lazy"><figcaption><span>Банкет</span><b>Довгий стіл під квітами</b></figcaption></figure>
+      <figure class="card t wipe"><img data-lb src="img/s/px_gr_14.jpg" alt="Рожевий дим" loading="lazy"><figcaption><span>Гендер-паті</span><b>Рожевий дим</b></figcaption></figure>
+      <figure class="card t wipe"><img data-lb src="img/s/conf_17.jpg" alt="Золоте конфеті" loading="lazy"><figcaption><span>Фінал</span><b>Золоте конфеті</b></figcaption></figure>
+      <figure class="card t wipe"><img data-lb src="img/s/px_gr_24.jpg" alt="Арка з кульок" loading="lazy"><figcaption><span>Гендер-паті</span><b>Арка з кульок</b></figcaption></figure>
+      <figure class="card t wipe"><img data-lb src="img/s/px_lw_26.jpg" alt="Велика флористика" loading="lazy"><figcaption><span>Декор</span><b>Велика флористика</b></figcaption></figure>
+      <figure class="card t wipe"><img data-lb src="img/s/px_ny_12.jpg" alt="Святкова сервіровка" loading="lazy"><figcaption><span>Новий рік</span><b>Святкова сервіровка</b></figcaption></figure>
+      <figure class="card t wipe"><img data-lb src="img/s/px_wd_13.jpg" alt="Бальна зала" loading="lazy"><figcaption><span>Локація</span><b>Бальна зала</b></figcaption></figure>
+    </div>
+    <div class="show-bar"><i id="showBar"></i></div>
+  </div>
+</section>
 
 <!-- DIFFERENCE (dark with arc) -->
 <section class="dark">
@@ -1664,7 +1179,7 @@ html.lit .bar{height:0}
       <p style="margin-top:16px">Ми спілкуємось з артистами та їхнім менеджментом напряму. Без ланцюга посередників, кожен із яких хоче свою частку. Тому зірка на вашому святі — питання не стільки грошей, скільки правильних контактів і вчасно заброньованої дати.</p>
       <a href="#stars" class="btn btn-light">Подивитись, кого можемо запросити <span>→</span></a>
     </div>
-    <div class="oval diff-oval reveal"><img src="img/st/polyakova.webp" alt="Оля Полякова" loading="lazy"></div>
+    <div class="oval diff-oval reveal"><img src="img/s/stage_11.jpg" alt="Виступ артиста на сцені" loading="lazy"></div>
     <div class="reveal">
       <span class="tag">Як ми працюємо</span>
       <h2>Напряму — з площадками, декором і артистами</h2>
@@ -1680,51 +1195,146 @@ html.lit .bar{height:0}
 </section>
 
 <!-- GALLERY: photos + events -->
+<section class="gallery wrap" id="gallery">
+  <div class="gal-head">
+    <div class="reveal">
+      <p class="eyebrow">Галерея</p>
+      <h2 class="display">Як виглядають<br><em>наші свята</em></h2>
+    </div>
+    <p class="gal-note reveal">Натисніть на картку — відкриється добірка кадрів цього формату.</p>
+  </div>
+
+  <div class="ev-cards">
+    <a class="ev-card reveal" data-open="0" role="button" tabindex="0">
+      <span class="ev-card-img wipe"><img src="img/s/t_px_lw_23.jpg" alt="Весілля" loading="lazy"><em>Дивитись 8 фото</em></span>
+      <span class="ev-card-cap"><b>Весілля</b><i>церемонія · банкет · перший танець</i></span>
+    </a>
+    <a class="ev-card reveal" data-open="8" role="button" tabindex="0">
+      <span class="ev-card-img wipe"><img src="img/s/t_px_gr_14.jpg" alt="Гендер-паті" loading="lazy"><em>Дивитись 6 фото</em></span>
+      <span class="ev-card-cap"><b>Гендер-паті</b><i>рожевий дим, кулі й той самий кадр</i></span>
+    </a>
+    <a class="ev-card reveal" data-open="14" role="button" tabindex="0">
+      <span class="ev-card-img wipe"><img src="img/s/t_px_ny_12.jpg" alt="Новорічні корпоративи" loading="lazy"><em>Дивитись 6 фото</em></span>
+      <span class="ev-card-cap"><b>Новорічні корпоративи</b><i>грудень · зал · хедлайнер</i></span>
+    </a>
+    <a class="ev-card reveal" data-open="20" role="button" tabindex="0">
+      <span class="ev-card-img wipe"><img src="img/ev/t12.jpg" alt="Премії та нагородження" loading="lazy"><em>Дивитись 6 фото</em></span>
+      <span class="ev-card-cap"><b>Премії та нагородження</b><i>червона доріжка · преса · 400 гостей</i></span>
+    </a>
+  </div>
+  <div class="gm-hidden" aria-hidden="true">
+    <img data-lb src="img/s/t_px_lw_23.jpg" data-full="img/s/px_lw_23.jpg" alt="Весілля" loading="lazy">
+    <img data-lb src="img/s/t_px_wd_17.jpg" data-full="img/s/px_wd_17.jpg" alt="Весілля" loading="lazy">
+    <img data-lb src="img/s/t_px_lw_19.jpg" data-full="img/s/px_lw_19.jpg" alt="Весілля" loading="lazy">
+    <img data-lb src="img/s/t_px_lw_17.jpg" data-full="img/s/px_lw_17.jpg" alt="Весілля" loading="lazy">
+    <img data-lb src="img/s/t_px_wd_11.jpg" data-full="img/s/px_wd_11.jpg" alt="Весілля" loading="lazy">
+    <img data-lb src="img/s/t_px_lw_26.jpg" data-full="img/s/px_lw_26.jpg" alt="Весілля" loading="lazy">
+    <img data-lb src="img/s/t_lux_14.jpg" data-full="img/s/lux_14.jpg" alt="Весілля" loading="lazy">
+    <img data-lb src="img/s/t_px_wd_13.jpg" data-full="img/s/px_wd_13.jpg" alt="Весілля" loading="lazy">
+    <img data-lb src="img/s/t_px_gr_14.jpg" data-full="img/s/px_gr_14.jpg" alt="Гендер-паті" loading="lazy">
+    <img data-lb src="img/s/t_px_gr_24.jpg" data-full="img/s/px_gr_24.jpg" alt="Гендер-паті" loading="lazy">
+    <img data-lb src="img/s/t_px_gr_27.jpg" data-full="img/s/px_gr_27.jpg" alt="Гендер-паті" loading="lazy">
+    <img data-lb src="img/s/t_px_gr_11.jpg" data-full="img/s/px_gr_11.jpg" alt="Гендер-паті" loading="lazy">
+    <img data-lb src="img/s/t_gender_18.jpg" data-full="img/s/gender_18.jpg" alt="Гендер-паті" loading="lazy">
+    <img data-lb src="img/s/t_bs_03.jpg" data-full="img/s/bs_03.jpg" alt="Гендер-паті" loading="lazy">
+    <img data-lb src="img/s/t_px_ny_12.jpg" data-full="img/s/px_ny_12.jpg" alt="Новорічні корпоративи" loading="lazy">
+    <img data-lb src="img/s/t_px_ny_14.jpg" data-full="img/s/px_ny_14.jpg" alt="Новорічні корпоративи" loading="lazy">
+    <img data-lb src="img/s/t_px_ny_16.jpg" data-full="img/s/px_ny_16.jpg" alt="Новорічні корпоративи" loading="lazy">
+    <img data-lb src="img/s/t_px_ny_22.jpg" data-full="img/s/px_ny_22.jpg" alt="Новорічні корпоративи" loading="lazy">
+    <img data-lb src="img/s/t_conf_17.jpg" data-full="img/s/conf_17.jpg" alt="Новорічні корпоративи" loading="lazy">
+    <img data-lb src="img/s/t_ny2_17.jpg" data-full="img/s/ny2_17.jpg" alt="Новорічні корпоративи" loading="lazy">
+    <img data-lb src="img/ev/t12.jpg" data-full="img/ev/12.jpg" alt="Премії та нагородження" loading="lazy">
+    <img data-lb src="img/ev/t05.jpg" data-full="img/ev/05.jpg" alt="Премії та нагородження" loading="lazy">
+    <img data-lb src="img/ev/t07.jpg" data-full="img/ev/07.jpg" alt="Премії та нагородження" loading="lazy">
+    <img data-lb src="img/ev/t09.jpg" data-full="img/ev/09.jpg" alt="Премії та нагородження" loading="lazy">
+    <img data-lb src="img/ev/t01.jpg" data-full="img/ev/01.jpg" alt="Премії та нагородження" loading="lazy">
+    <img data-lb src="img/ev/t15.jpg" data-full="img/ev/15.jpg" alt="Премії та нагородження" loading="lazy">
+  </div>
+</section>
 
 <!-- REELS -->
+<section class="reels wrap" id="reels">
+  <div class="reels-head">
+    <div class="reveal">
+      <p class="eyebrow">Артисти на подіях</p>
+      <h2>Ті, кого ми<br><em>виводимо на сцену</em></h2>
+    </div>
+    <p class="reels-note reveal">Гонорар ви платите артисту напряму, без нашої націнки. Наша частина — домовитись, закрити райдер і вивести його на сцену вчасно. Увімкніть звук 🔊</p>
+  </div>
+  <div class="reels-row">
+    <div class="phone reveal"><span class="lbl">Vlad Darwin</span><video src="video/darwin.mp4" poster="video/darwin.jpg" muted loop playsinline preload="metadata"></video><button class="snd" aria-label="Увімкнути звук">🔇</button></div>
+    <div class="phone low reveal"><span class="lbl">Оля Полякова</span><video src="video/polyakova.mp4" poster="video/polyakova.jpg" muted loop playsinline preload="metadata"></video><button class="snd" aria-label="Увімкнути звук">🔇</button></div>
+    <div class="phone reveal"><span class="lbl">Шоу-програма</span><video src="video/soloha2.mp4" poster="video/soloha2.jpg" muted loop playsinline preload="metadata"></video><button class="snd" aria-label="Увімкнути звук">🔇</button></div>
+  </div>
+</section>
 
 <!-- SERVICES -->
 <!-- constructor removed -->
 
 <!-- CITIES & STARS -->
+<section class="cities wrap" id="cities">
+  <div class="cities-row">
+    <div class="cities-left">
+      <p class="eyebrow reveal">Де ми працюємо</p>
+      <div class="city-names reveal"><span data-c="kyiv">Київ</span><span data-c="lviv">Львів</span><span data-c="odesa">Одеса</span><span data-c="dnipro">Дніпро</span></div>
+      <p class="cities-note reveal">Київ — база, але виїжджаємо по всій Україні. Логістика, підрядники на місці та узгодження з локацією — це вже наша частина роботи.</p>
+    </div>
+    <div class="cities-map reveal">
+      <svg viewBox="-16 -16 1032 698" role="img" aria-label="Карта України з містами, де працює Gravity Moments">
+        <path class="ua-land" pathLength="1000" d="M539.1,19.5L559.8,22.9L573.8,3.9L590.7,8.1L648.3,0.0L683.9,47.3L670.0,64.2L674.6,90.1L718.9,94.2L738.7,130.4L737.4,146.8L808.0,176.2L850.7,163.0L885.0,202.1L917.4,201.2L999.3,228.4L1000.0,252.9L977.4,296.7L989.7,342.7L981.0,370.6L927.2,376.7L898.5,400.0L896.8,437.1L852.4,443.8L815.5,470.8L763.4,475.2L715.6,506.4L718.8,558.3L746.0,578.5L802.7,573.5L791.8,603.3L731.0,617.8L655.6,666.1L624.7,649.1L636.9,609.8L576.2,585.4L586.0,569.4L639.2,541.6L623.1,522.5L536.7,501.4L532.9,470.2L481.4,480.5L460.8,526.5L417.8,588.2L392.6,573.9L366.4,587.3L341.6,572.0L355.6,562.9L365.3,534.2L380.6,507.6L376.6,492.6L388.2,486.0L393.7,497.5L426.5,500.0L441.2,493.8L430.8,485.3L434.7,472.9L415.3,451.6L407.3,416.7L387.1,403.0L391.1,374.7L365.9,352.3L343.1,349.1L302.1,323.1L265.2,331.4L251.9,343.7L228.5,343.7L214.5,363.2L173.5,371.2L154.5,384.1L128.7,363.6L93.1,363.3L58.7,354.1L34.7,372.0L30.9,349.6L0.0,326.9L10.8,293.2L26.3,271.4L38.4,276.3L24.1,238.8L74.5,169.3L102.1,159.6L108.0,136.1L80.1,63.2L106.7,59.9L137.1,37.3L180.2,35.5L236.3,42.0L298.3,62.0L342.1,63.7L363.0,75.8L383.8,61.2L398.4,80.8L448.6,76.8L470.7,84.8L474.2,42.8L491.4,24.5L539.1,19.5Z"/>
+        <g class="ua-city" data-c="kyiv" style="--d:1.15s"><circle class="ua-ring" cx="468.9" cy="157.5"/><circle cx="468.9" cy="157.5"/><text x="488" y="167">Київ</text></g>
+        <g class="ua-city" data-c="lviv" style="--d:1.33s"><circle class="ua-ring" cx="108.0" cy="208.6"/><circle cx="108.0" cy="208.6"/><text x="128" y="218">Львів</text></g>
+        <g class="ua-city" data-c="dnipro" style="--d:1.51s"><circle class="ua-ring" cx="720.2" cy="323.5"/><circle cx="720.2" cy="323.5"/><text x="739" y="333">Дніпро</text></g>
+        <g class="ua-city" data-c="odesa" style="--d:1.69s"><circle class="ua-ring" cx="480.0" cy="488.9"/><circle cx="480.0" cy="488.9"/><text x="499" y="498">Одеса</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
 <section class="stars wrap" id="stars">
   <div class="stars-head">
     <div class="reveal">
-      <p class="eyebrow">Артисти</p>
-      <h2 class="display">З ким ми<br><em>вже працювали</em></h2>
+      <p class="eyebrow">Зірки на ваше свято</p>
+      <h2 class="display">Кого ми можемо<br><em>вивести на сцену</em></h2>
     </div>
-    <p class="stars-note reveal">Це не каталог — це люди, які вже виходили на наші майданчики. Домовляємось напряму з артистом і його менеджментом, закриваємо райдер і виводимо на сцену вчасно. Гонорар ви платите артисту, без нашої націнки.</p>
+    <p class="stars-note reveal">Прямі контакти з артистами та їхнім менеджментом. Ми домовляємось, закриваємо райдер і виводимо на сцену вчасно — вам лишається слухати.</p>
   </div>
 
+  <div class="gm-band wipe" aria-hidden="true"><img src="img/s/conf_17.jpg" alt="" loading="lazy"></div>
 
-  <div class="gm-circles">
-      <article class="gc reveal">
-        <span class="gc-pic"><img src="img/st/polyakova.webp" alt="Оля Полякова" loading="lazy"><i aria-hidden="true">ОП</i></span>
-        <b>Оля Полякова</b><span class="gc-tag">Хедлайнер</span>
-      </article>
-      <article class="gc reveal">
-        <span class="gc-pic"><img src="img/st/horbunov.webp" alt="Юрій Горбунов" loading="lazy"><i aria-hidden="true">ЮГ</i></span>
-        <b>Юрій Горбунов</b><span class="gc-tag">Ведучий</span>
-      </article>
-      <article class="gc reveal">
-        <span class="gc-pic"><img src="img/st/sumska.webp" alt="Ольга Сумська" loading="lazy"><i aria-hidden="true">ОС</i></span>
-        <b>Ольга Сумська</b><span class="gc-tag">Акторка</span>
-      </article>
-      <article class="gc reveal">
-        <span class="gc-pic"><img src="img/st/darwin.webp" alt="Vlad Darwin" loading="lazy"><i aria-hidden="true">VD</i></span>
-        <b>Vlad Darwin</b><span class="gc-tag">Зірковий виконавець</span>
-      </article>
-      <article class="gc reveal">
-        <span class="gc-pic"><img src="img/st/solokha.webp" alt="СолоХа" loading="lazy"><i aria-hidden="true">С</i></span>
-        <b>СолоХа</b><span class="gc-tag">Гурт</span>
-      </article>
-      <article class="gc reveal">
-        <span class="gc-pic"><img src="img/st/dobrydnieva.webp" alt="Добриднєва" loading="lazy"><i aria-hidden="true">Д</i></span>
-        <b>Добриднєва</b><span class="gc-tag">Співачка</span>
-      </article>
+  <div class="gm-stars">
+    <article class="gm-star a reveal">
+      <span class="gm-star-pic"><img src="img/star_polyakova.jpg" alt="Оля Полякова" loading="lazy"></span>
+      <span class="gm-star-body">
+        <span class="gm-star-tag">Хедлайнер</span>
+        <h3>Оля Полякова</h3>
+        <p>Повноцінне шоу з балетом і живим звуком. Фінал вечора, після якого всі пишуть сторіс.</p>
+      </span>
+    </article>
+    <article class="gm-star b reveal">
+      <span class="gm-star-pic"><img src="img/star_darwin.jpg" alt="Vlad Darwin" loading="lazy"></span>
+      <span class="gm-star-body">
+        <span class="gm-star-tag">Зірковий виконавець</span>
+        <h3>Vlad Darwin</h3>
+        <p>Сольна програма або сет під танці — залежно від того, який у вас вечір.</p>
+      </span>
+    </article>
+    <article class="gm-star c reveal">
+      <span class="gm-star-body">
+        <span class="gm-star-tag">Гурт</span>
+        <h3>СолоХа</h3>
+        <p>Піднімає зал за дві пісні. Перевірено на весіллях і корпоративах.</p>
+      </span>
+    </article>
+    <article class="gm-star d reveal">
+      <span class="gm-star-body">
+        <span class="gm-star-tag">А також</span>
+        <h3>Ведучі, кавер-гурти, DJ</h3>
+        <p>Вокалісти, шоу-балети, барабанщики, вогняні та повітряні номери — десятки імен під ваш формат і дату.</p>
+      </span>
+    </article>
   </div>
 
-  <p class="stars-more reveal">А ще під формат вечора добираємо ведучих, кавер-гурти, DJ, шоу-балет і барабанщиків — з тих, з ким працюємо постійно.</p>
+  <p class="gm-credit">Фото артистів: Stefan Brending / 2eight (CC BY-SA 3.0 DE), JTs (CC BY-SA 4.0), Вікісховище.</p>
 
   <div class="gm-ask reveal">
     <p>Напишіть, про кого саме йдеться — скажемо, чи вільна дата й що реально зробити під ваш вечір.</p>
@@ -1765,7 +1375,7 @@ html.lit .bar{height:0}
         <p class="contact-sub">Марина відповість у Telegram або подзвонить. Спершу коротка розмова, далі — план під ваш формат протягом трьох днів. Відповідаємо того ж дня.</p>
         <p style="margin-top:34px"><button type="button" class="btn btn-light" data-book>Залишити заявку <span>→</span></button></p>
       </div>
-      <div class="oval contact-oval reveal"><img src="img/marina-new.webp" alt="Марина Філіпенко, засновниця Gravity Moments" loading="lazy"></div>
+      <div class="oval contact-oval reveal"><img src="img/marina3.jpg" alt="Марина Філіпенко" loading="lazy"></div>
     </div>
     <div class="links">
       <a href="https://t.me/marina_philipenko" target="_blank" rel="noopener"><span>Telegram</span><b>@marina_philipenko</b></a>
@@ -1783,64 +1393,25 @@ html.lit .bar{height:0}
 // intro: real loading progress, then the arch opens into the hero
 (()=>{
   const L=document.getElementById('loader');if(!L)return;
-  const mark=L.querySelector('.intro-mark');
-  const root=document.documentElement;
-  // напис тримається на екрані рівно стільки, щоб його встигли прочитати,
-  // далі гасне — і аж тоді відкривається перший екран
-  const HOLD=6200, FADE=900;
-  let fired=false;
-  const t0=performance.now();
-
-  const snow=document.getElementById('introSnow');
-  if(snow&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    let h='';
-    for(let i=0;i<16;i++){
-      h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;--dx:'+((Math.random()*60-30)|0)+'px;'
-        +'animation-duration:'+(7+Math.random()*7).toFixed(1)+'s;'
-        +'animation-delay:'+(-Math.random()*9).toFixed(1)+'s;'
-        +'width:'+(2+Math.random()*2).toFixed(1)+'px;height:'+(2+Math.random()*2).toFixed(1)+'px"></i>';
-    }
-    snow.innerHTML=h;
-  }
-
-  // ялинка догоряє до зірки — і аж тоді відкривається перший екран
-  // ялинка — анімована картинка, а не відео: її не блокує ні режим
-  // енергозбереження, ні політики автозапуску
-  // Ялинка — відео 1080x1920. Якщо телефон відмовиться його програвати
-  // (Safari, режим енергозбереження), через 1,3 с підставляємо ту саму
-  // анімацію картинкою WebP — її не блокує жодна політика автозапуску.
-  const ANIM=5200;
-  let vid=document.getElementById('introVid');
-  const stage=document.getElementById('introStage');
-  const fallback=()=>{
-    if(!stage||stage.dataset.fb)return; stage.dataset.fb='1';
-    const img=document.createElement('img');
-    img.id='introVid'; img.alt=''; img.decoding='async';
-    img.width=720; img.height=1280; img.src='video/tree-anim.webp';
-    stage.innerHTML=''; stage.appendChild(img);
-    setTimeout(run,ANIM);
-  };
-  if(vid){
-    vid.addEventListener('ended',()=>run(),{once:true});
-    vid.addEventListener('error',fallback,{once:true});
-    const kick=vid.play(); if(kick&&kick.catch)kick.catch(()=>{});
-    setTimeout(()=>{ if(!fired&&vid&&vid.currentTime<.1)fallback(); },1300);
-    setTimeout(()=>{ if(!fired&&vid&&vid.currentTime>=.1)run(); },ANIM+900);
-  }else{setTimeout(run,ANIM);}
-  const run=()=>{
-    if(fired)return;fired=true;
-    mark.classList.add('out');
-    setTimeout(()=>{
-      L.classList.add('gone');
-      document.body.classList.remove('is-loading');
-      root.classList.add('lit');          // підіймає шторки й запускає перший екран
-      requestAnimationFrame(()=>document.querySelectorAll('.bar').forEach(b=>b.style.height='0px'));
-    },FADE*.65);
-    setTimeout(()=>L.remove(),FADE+900);
-  };
-  const start=()=>setTimeout(run,Math.max(0,HOLD-(performance.now()-t0)));
-  if(document.readyState==='complete')start();else addEventListener('load',start);
-  setTimeout(run,7000);
+  const c=document.getElementById('count'),frames=[...L.querySelectorAll('.intro-frame img')];
+  const urls=[...frames.map(i=>i.src),'video/hero.jpg','img/marina-half.jpg'];
+  let loaded=0,shown=0,fi=0,done=false;const t0=performance.now(),MIN=1800;
+  urls.forEach(u=>{const im=new Image();im.onload=im.onerror=()=>loaded++;im.src=u});
+  const flip=setInterval(()=>{frames[fi].classList.remove('on');fi=(fi+1)%frames.length;frames[fi].classList.add('on')},150);
+  const finish=()=>{if(done)return;done=true;clearInterval(flip);c.innerHTML='100<sup>%</sup>';
+    L.querySelector('.intro-bar i').style.width='100%';
+    L.classList.add('final');
+    setTimeout(()=>{L.classList.add('open');document.body.classList.remove('is-loading')},240);
+    setTimeout(()=>{L.classList.add('gone')},1500);
+    setTimeout(()=>L.remove(),2100)};
+  (function tick(){
+    if(done)return;
+    const target=Math.min(loaded/urls.length,(performance.now()-t0)/MIN)*100;
+    shown+=(target-shown)*.14;const n=Math.min(100,Math.round(shown));
+    c.innerHTML=n+'<sup>%</sup>';L.querySelector('.intro-bar i').style.width=n+'%';
+    if(n>=100)finish();else requestAnimationFrame(tick);
+  })();
+  setTimeout(finish,4000);
 })();
 
 // nav state
@@ -1852,15 +1423,6 @@ document.querySelectorAll('#mobileMenu a').forEach(a=>a.onclick=()=>document.bod
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-// Спостерігач пропускав частину елементів — зокрема всі фото в овалах,
-// і вони лишались невидимі назавжди. Дублюємо перевіркою рамки.
-(()=>{const sel='.reveal:not(.in),.wipe:not(.in)';
-  const sweep=()=>{const vh=innerHeight;
-    document.querySelectorAll(sel).forEach(el=>{const r=el.getBoundingClientRect();
-      if(r.height&&r.top<vh*.92&&r.bottom>0)el.classList.add('in')})};
-  addEventListener('scroll',sweep,{passive:true});addEventListener('resize',sweep,{passive:true});
-  const tick=()=>{sweep();if(document.querySelector(sel))requestAnimationFrame(tick)};
-  requestAnimationFrame(tick);})();
 
 // city names <-> map dots
 (()=>{
@@ -1881,8 +1443,7 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
 });
 
 // hover thumbnail on event list
-const th=document.getElementById('evThumb'),thImg=th&&th.querySelector('img');
-if(th&&thImg)
+const th=document.getElementById('evThumb'),thImg=th.querySelector('img');
 document.querySelectorAll('.ev').forEach(ev=>{
   ev.addEventListener('mouseenter',()=>{thImg.src=ev.dataset.img;th.classList.add('on')});
   ev.addEventListener('mouseleave',()=>th.classList.remove('on'));
@@ -1890,9 +1451,9 @@ document.querySelectorAll('.ev').forEach(ev=>{
 });
 
 // photo strip (duplicated for seamless loop)
-const photos=['conf_17','table_01','stage_04','gala_06','px_ny_12','arch_19','champ_16','ball_07','table_09','stage_11','candle_11','table_05','reception_07','lux_14'];
+const photos=['table_01','arch_19','gala_06','candle_11','reception_17','dance_18','champ_16','ball_07','table_09','arch_02','stage_04','table_05','reception_07','birthday_13'];
 const strip=document.getElementById('strip');
-strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.webp" alt="" loading="lazy"></figure>`).join('');
+strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/${p}.jpg" alt="" loading="lazy"></figure>`).join('');
 
 
 
@@ -1909,9 +1470,11 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
   })})(man);
   const words=[...man.querySelectorAll('.w')];
 
-  const bride=document.getElementById('budget'),col=bride.querySelector('img,video'),steps=[...document.querySelectorAll('#brideSteps li')];
+  const bride=document.getElementById('budget'),col=bride.querySelector('img'),steps=[...document.querySelectorAll('#brideSteps li')];
+  const show=document.getElementById('show'),track=document.getElementById('showTrack'),bar=document.getElementById('showBar'),num=document.getElementById('showNum');
   const wide=()=>innerWidth>820;
   const clamp=v=>Math.min(1,Math.max(0,v));
+  const sizeShow=()=>{show.style.setProperty('--show-h',wide()?(innerHeight+track.scrollWidth-innerWidth)+'px':'auto')};
 
   function onScroll(){
     const vh=innerHeight;
@@ -1924,11 +1487,17 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
     col.style.setProperty('--r',(bp*100).toFixed(1));
     steps.forEach((li,i)=>li.classList.toggle('on',bp>=i/steps.length*.85));
 
+    if(wide()){
+      const sr=show.getBoundingClientRect(),d=track.scrollWidth-innerWidth,sp=clamp(-sr.top/(sr.height-vh));
+      track.style.transform=`translate3d(${-sp*d}px,0,0)`;
+      bar.style.width=sp*100+'%';
+      num.textContent=String(Math.min(13,1+Math.floor(sp*13))).padStart(2,'0');
+    }
   }
-  addEventListener('resize',onScroll);
-  addEventListener('load',onScroll);
+  addEventListener('resize',()=>{sizeShow();onScroll()});
+  addEventListener('load',()=>{sizeShow();onScroll()});
   addEventListener('scroll',onScroll,{passive:true});
-  onScroll();
+  sizeShow();onScroll();
 
   // reels: autoplay muted when visible, one video with sound at a time
   document.querySelectorAll('.phone').forEach(ph=>{
@@ -2024,7 +1593,7 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
     const date=d.value?new Date(d.value+'T12:00').toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'}):'ще не визначена';
     const name=f.querySelector('[name=name]').value.trim();
     const msg=`Вітаю, Марино!${name?' Мене звати '+name+'.':''} Хочу порахувати подію.
-Подія: ${f.type.value}\nКомпанія: ${f.company.value.trim()||'—'}
+Подія: ${f.type.value}
 Дата: ${date}
 Гостей: ${f.guests.value}
 Формат роботи: ${f.svc.value}`;
@@ -2044,17 +1613,6 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
   ['touchstart','pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,wake,{once:true,passive:true}));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)vids.forEach(kick)});
   document.querySelectorAll('.phone video').forEach(v=>{v.setAttribute('muted','');v.addEventListener('click',()=>v.paused?v.play():v.pause())});
-
-  // videos below the fold: file is requested only when the block comes close
-  const lazyVids=[...document.querySelectorAll('video[data-src]')];
-  if(lazyVids.length){
-    const vio=new IntersectionObserver(es=>es.forEach(e=>{
-      if(!e.isIntersecting)return;
-      const v=e.target;vio.unobserve(v);
-      v.src=v.dataset.src;delete v.dataset.src;v.load();kick(v);
-    }),{rootMargin:'600px 0px'});
-    lazyVids.forEach(v=>vio.observe(v));
-  }
 })();
 
 // ---------- showreel triptych, wipe reveals, lightbox ----------
@@ -2063,15 +1621,14 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
   const sec=document.getElementById('showreel'),stick=sec.querySelector('.reel3-stick'),panels=[...sec.querySelectorAll('.r3')];
   const vids=panels.map(p=>p.querySelector('video'));
   function layout(){
-    if(!stick||!panels.length)return;
     const vw=innerWidth,vh=innerHeight,r=sec.getBoundingClientRect();
     const t=ease(clamp(-r.top/(r.height-vh)));
     stick.style.setProperty('--p',t.toFixed(3));
     const mob=vw<820;
-    const n=panels.length;const w=lerp(mob?.26*vw:Math.min(.17*vw,300),vw/n,t),h=lerp(mob?.36*vh:.5*vh,vh,t),g=lerp(mob?.03*vw:.022*vw,0,t),rad=lerp(w/2,0,t);
+    const w=lerp(mob?.26*vw:Math.min(.17*vw,300),vw/3,t),h=lerp(mob?.36*vh:.5*vh,vh,t),g=lerp(mob?.03*vw:.022*vw,0,t),rad=lerp(w/2,0,t);
     const y0=lerp(mob?.1*vh:.12*vh,0,t);
     panels.forEach((p,i)=>{
-      const off=(i-(n-1)/2)*(w+g),dy=y0+(Math.abs(i-(n-1)/2)<.6?0:lerp(mob?.05*vh:.06*vh,0,t));
+      const off=(i-1)*(w+g),dy=y0+(i===1?0:lerp(mob?.05*vh:.06*vh,0,t));
       p.style.width=w+1+'px';p.style.height=h+'px';
       p.style.borderRadius=`${rad}px ${rad}px ${lerp(6,0,t)}px ${lerp(6,0,t)}px`;
       p.style.transform=`translate(calc(-50% + ${off}px),calc(-50% + ${dy}px))`;
@@ -2107,70 +1664,6 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
   addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
   let sx=null;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
   lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null});
-})();
-
-// штора з келихом — тло другого блока. Проявляємо, коли блок входить
-// у кадр. Lenis не завжди шле подію scroll, тому дивимось у кадрах
-// анімації; цикл сам спиняється.
-(()=>{const sec=document.querySelector('.promise');if(!sec)return;
-  const tick=()=>{const r=sec.getBoundingClientRect();
-    if(r.top<innerHeight*.8&&r.bottom>0){sec.classList.add('shown');return}
-    requestAnimationFrame(tick)};
-  requestAnimationFrame(tick);
-})();
-
-// ── новорічний блок: лічильник днів і вогники, що падають ──
-(()=>{
-  const D=document.getElementById('nyD'),H=document.getElementById('nyH'),
-        M=document.getElementById('nyM'),S=document.getElementById('nyS'),
-        Dw=document.getElementById('nyDw');
-  if(D){
-    // найближча опівніч 1 січня
-    const target=()=>{const n=new Date();
-      return new Date(n.getFullYear()+1,0,1,0,0,0) - n < 0
-        ? new Date(n.getFullYear()+2,0,1) : new Date(n.getFullYear()+1,0,1)};
-    const plural=d=>{const t=d%100,o=d%10;
-      return (t>=11&&t<=14)?'днів':(o===1?'день':(o>=2&&o<=4?'дні':'днів'))};
-    const pad=v=>String(v).padStart(2,'0');
-    let tgt=target();
-    const tick=()=>{
-      let ms=tgt-new Date();
-      if(ms<=0){tgt=target();ms=tgt-new Date()}
-      const d=Math.floor(ms/86400000);
-      D.textContent=d; Dw.textContent=plural(d);
-      H.textContent=pad(Math.floor(ms/3600000)%24);
-      M.textContent=pad(Math.floor(ms/60000)%60);
-      S.textContent=pad(Math.floor(ms/1000)%60);
-    };
-    tick(); setInterval(tick,1000);
-  }
-  const c=document.getElementById('nySnow');
-  if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const ctx=c.getContext('2d');let w=0,h=0,parts=[],raf=0,live=false;
-  const make=()=>{const n=Math.round(Math.min(70,w/22));
-    parts=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,
-      r:Math.random()*1.7+.5,s:Math.random()*.22+.06,d:Math.random()*Math.PI*2,
-      a:Math.random()*.5+.25}))};
-  const size=()=>{const r=c.getBoundingClientRect();if(!r.width||!r.height)return false;
-    const dpr=Math.min(devicePixelRatio||1,1.5);
-    w=r.width;h=r.height;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);make();return true};
-  const draw=()=>{raf=requestAnimationFrame(draw);
-    if(!w&&!size())return;
-    ctx.clearRect(0,0,w,h);
-    for(const p of parts){
-      p.y+=p.s;p.d+=.006;p.x+=Math.sin(p.d)*.22;
-      if(p.y>h+4){p.y=-4;p.x=Math.random()*w}
-      ctx.globalAlpha=p.a;ctx.fillStyle='#e8d3a4';
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();
-    }
-    ctx.globalAlpha=1};
-  const play=()=>{if(!raf&&live&&!document.hidden)draw()};
-  const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};
-  size();
-  new IntersectionObserver(([e])=>{live=e.isIntersecting;live?play():stop()},{threshold:0}).observe(c);
-  document.addEventListener('visibilitychange',()=>document.hidden?stop():play());
-  addEventListener('resize',()=>{w=0});
 })();
 </script>
 </body>
