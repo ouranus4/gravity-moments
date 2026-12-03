@@ -135,13 +135,11 @@ video::-webkit-media-controls{display:none!important}
 }
 
 /* floating CTA */
-.fab-bar{position:fixed;right:var(--pad);bottom:22px;z-index:60;display:flex;gap:10px;align-items:stretch;
-  transform:translateY(calc(100% + 130px));transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.fab-bar{position:fixed;right:var(--pad);bottom:22px;z-index:60;display:flex;gap:14px;align-items:stretch;
+  transform:translateY(calc(100% + 150px));transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .fab-bar.on{transform:none}
-.fab{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 24px;border:0;border-radius:2px;
-  background:linear-gradient(135deg,#d8b06a 0%,#f0d9a8 48%,#c2a05c 100%);color:#1a1405;font-size:10.5px;font-weight:700;
-  letter-spacing:.2em;text-transform:uppercase;box-shadow:0 18px 40px -14px rgba(194,160,92,.65);cursor:pointer}
-.fab-alt{background:rgba(13,20,38,.92);color:#f0d9a8;box-shadow:0 18px 40px -16px rgba(11,16,38,.8),inset 0 0 0 1px rgba(224,196,138,.5);backdrop-filter:blur(8px)}
+/* щоб напис читався і над світлими блоками */
+.fab-bar .btn-ghost{background:rgba(13,20,38,.62)}
 .fab-ic{width:19px;height:19px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .btn-ic{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-right:-6px}
 
@@ -181,9 +179,9 @@ video::-webkit-media-controls{display:none!important}
   .dlg[open]{grid-template-columns:1fr}
   .dlg-img{display:none}
   .dlg-form{grid-template-columns:1fr}
-  .fab-bar{left:16px;right:16px;bottom:60px;gap:8px}
-  .fab{flex:1 1 0;min-width:0;padding:15px 8px;font-size:9.5px;letter-spacing:.09em;gap:7px;text-align:center}
-  .fab .fab-ic{display:none}
+  .fab-bar{left:16px;right:16px;bottom:16px;gap:9px}
+  .fab-bar .btn-primary,.fab-bar .btn-ghost{flex:1 1 0;min-width:0;justify-content:center;
+    padding-left:10px;padding-right:10px;font-size:12px;letter-spacing:.01em;text-align:center}
 }
 /* ---------- common ---------- */
 section{position:relative}
@@ -780,7 +778,7 @@ body{font-weight:300;letter-spacing:.005em}
   -webkit-background-clip:text;background-clip:text;font-weight:400}
 
 /* — кнопки: пігулка з фірмовим переходом — */
-.btn-primary,.btn,.btn-light,.nav-cta,.fab,.dlg-form button,.ev-card-img em{border-radius:999px}
+.btn-primary,.btn,.btn-light,.nav-cta,.dlg-form button,.ev-card-img em{border-radius:999px}
 .btn-primary{background:#fff;color:var(--blue-2);box-shadow:0 18px 42px -16px rgba(74,109,223,.6)}
 .btn-primary:hover{background:linear-gradient(118deg,var(--blue) 0%,var(--rose) 100%);color:#fff;
   box-shadow:0 22px 50px -14px rgba(227,183,212,.85)}
@@ -789,11 +787,6 @@ body{font-weight:300;letter-spacing:.005em}
   background-size:180% 100%;background-position:0 0;transition:background-position .55s cubic-bezier(.16,1,.3,1),transform .3s,box-shadow .35s;
   box-shadow:0 14px 30px -14px rgba(194,160,92,.75);color:#1a1405;font-weight:700}
 .nav-cta:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(216,176,106,.85)}
-.fab{padding:19px 30px;font-size:12px;letter-spacing:.13em;gap:13px;background:linear-gradient(118deg,#c2a05c 0%,#f0d9a8 46%,#c2a05c 100%);background-size:170% 100%;color:#1a1405;
-  transition:background-position .5s}
-.fab:hover{background-position:100% 0}
-.fab-alt{background:rgba(13,20,38,.92);background-size:auto;color:#f0d9a8}
-.fab-alt:hover{background:rgba(20,29,54,.96)}
 .btn{padding:18px 30px}
 .btn-light{background:linear-gradient(118deg,#c2a05c 0%,#f0d9a8 46%,#c2a05c 100%);color:#1a1405;font-weight:700;border:0;box-shadow:0 16px 36px -16px rgba(216,176,106,.8)}
 .btn-light:hover{background:linear-gradient(118deg,#d8b06a 0%,#ffeec6 46%,#d8b06a 100%);color:#1a1405}
@@ -1251,8 +1244,8 @@ html.lit .bar{height:0}
 
 /* ---- знак як SVG: колір успадковується, нічого не вантажиться ---- */
 .intro-logo{border-radius:0;aspect-ratio:1}
-.logo-mark{border-radius:0;aspect-ratio:402/262}
-.logo-mark{width:clamp(40px,4vw,54px);height:auto;flex:0 0 auto;object-fit:contain;
+.logo-mark{border-radius:50%;aspect-ratio:1}
+.logo-mark{width:clamp(36px,3.6vw,46px);height:auto;flex:0 0 auto;object-fit:cover;
   transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .logo:hover .logo-mark{transform:rotate(-6deg) scale(1.05)}
 .intro-logo{display:block;width:clamp(60px,6.4vw,92px);height:auto;
@@ -1444,7 +1437,7 @@ html.lit .bar{height:0}
 .hero-bg .hero-vid{width:100%;height:100%;object-fit:cover;display:block}
 .hero-bg .hero-cast{width:100%;height:100%;object-fit:cover;object-position:50% 34%;
   display:block;animation:none;transform:none}
-@media(min-width:821px){.hero-bg .hero-cast{object-position:62% 40%}}
+@media(min-width:821px){.hero-bg .hero-cast{object-position:62% 0}}
 .hero-stars{display:flex;align-items:center;gap:13px;margin-top:clamp(18px,2.2vw,28px);
   text-decoration:none;color:inherit;max-width:520px}
 .hs-faces{display:flex;flex:0 0 auto}
@@ -1573,7 +1566,7 @@ html.lit .bar{height:0}
   .hero-bg{height:31svh;min-height:216px;max-height:300px;
     -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.86) 66%,rgba(0,0,0,.5) 80%,rgba(0,0,0,.18) 91%,transparent 100%);
     mask-image:linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.86) 66%,rgba(0,0,0,.5) 80%,rgba(0,0,0,.18) 91%,transparent 100%)}
-  .hero-bg .hero-cast{object-position:50% 66%}
+  .hero-bg .hero-cast{object-position:50% 0}
   .hero-veil{height:31svh;min-height:216px;max-height:300px;
     background:linear-gradient(180deg,rgba(13,20,38,.45) 0%,rgba(13,20,38,.05) 22%,
       rgba(13,20,38,0) 52%,rgba(13,20,38,0) 100%)}
@@ -1601,7 +1594,7 @@ html.lit .bar{height:0}
 <div class="cursor" id="cursor"></div><div class="cursor-ring" id="ring"><span>Дивитись</span></div>
 
 <div class="intro" id="loader" aria-hidden="true">
-  <div class="intro-stage" aria-hidden="true"><img src="img/cast.webp" alt="" width="2000" height="1493" fetchpriority="high" decoding="async"></div>
+  <div class="intro-stage" aria-hidden="true"><img src="img/cast.webp" alt="" width="2000" height="1393" fetchpriority="high" decoding="async"></div>
   <span class="grain" aria-hidden="true"></span>
   <span class="intro-snow" aria-hidden="true"><i style="left:33.4%;--dx:-29px;animation-duration:8.7s;animation-delay:-5.7s;width:3.2px;height:3.2px"></i><i style="left:37.4%;--dx:-31px;animation-duration:8.0s;animation-delay:-4.1s;width:2.9px;height:2.9px"></i><i style="left:9.6%;--dx:22px;animation-duration:8.2s;animation-delay:-3.5s;width:2.0px;height:2.0px"></i><i style="left:24.0%;--dx:5px;animation-duration:12.5s;animation-delay:-11.8s;width:2.8px;height:2.8px"></i><i style="left:94.8%;--dx:-14px;animation-duration:7.9s;animation-delay:-6.8s;width:2.1px;height:2.1px"></i><i style="left:14.1%;--dx:-22px;animation-duration:10.0s;animation-delay:-8.2s;width:3.3px;height:3.3px"></i><i style="left:63.1%;--dx:-30px;animation-duration:10.5s;animation-delay:-5.8s;width:1.8px;height:1.8px"></i><i style="left:22.4%;--dx:-13px;animation-duration:12.9s;animation-delay:-5.5s;width:3.3px;height:3.3px"></i><i style="left:45.6%;--dx:14px;animation-duration:9.9s;animation-delay:-7.9s;width:2.3px;height:2.3px"></i><i style="left:57.0%;--dx:16px;animation-duration:11.7s;animation-delay:-10.2s;width:2.5px;height:2.5px"></i><i style="left:95.1%;--dx:17px;animation-duration:8.4s;animation-delay:-3.5s;width:2.1px;height:2.1px"></i><i style="left:49.0%;--dx:18px;animation-duration:7.8s;animation-delay:-5.2s;width:3.3px;height:3.3px"></i><i style="left:85.3%;--dx:6px;animation-duration:10.0s;animation-delay:-7.0s;width:3.3px;height:3.3px"></i><i style="left:45.9%;--dx:-2px;animation-duration:14.2s;animation-delay:-13.4s;width:3.5px;height:3.5px"></i><i style="left:8.7%;--dx:34px;animation-duration:13.1s;animation-delay:-8.5s;width:4.0px;height:4.0px"></i><i style="left:29.8%;--dx:-32px;animation-duration:10.6s;animation-delay:-7.1s;width:3.0px;height:3.0px"></i></span>
   <div class="intro-mark">
@@ -1614,7 +1607,7 @@ html.lit .bar{height:0}
 
 <!-- NAV -->
 <header class="nav" id="nav">
-  <a href="#top" class="logo"><img class="logo-mark" src="img/logo-mark.webp" alt="" width="402" height="262"><span class="logo-type"><b>Gravity</b><i>Moments</i><small>організація подій</small></span></a>
+  <a href="#top" class="logo"><img class="logo-mark" src="img/logo.webp" alt="" width="460" height="460"><span class="logo-type"><b>Gravity</b><i>Moments</i><small>організація подій</small></span></a>
   <nav class="nav-links">
     <a href="#ny">Корпоративи</a>
     <a href="#stars">Зірки</a>
@@ -1656,7 +1649,7 @@ html.lit .bar{height:0}
     <span class="hero-crest-name"><b>Gravity</b><i>Moments</i></span>
   </div>
   <div class="hero-bg" aria-hidden="true">
-    <img class="hero-cast" src="img/cast.webp" alt="" width="2000" height="1493" fetchpriority="high" decoding="async">
+    <img class="hero-cast" src="img/cast.webp" alt="" width="2000" height="1393" fetchpriority="high" decoding="async">
   </div>
   <div class="hero-veil"></div>
   <span class="grain" aria-hidden="true"></span>
@@ -1691,8 +1684,8 @@ html.lit .bar{height:0}
   <div class="hero-foot"><span>Новорічні корпоративи · Весілля · Ювілеї · Відкриття</span><span class="scroll-hint">Гортайте <i></i></span></div>
 </section>
 <div class="fab-bar" id="fab">
-  <button type="button" class="fab" data-book><svg class="fab-ic" aria-hidden="true"><use href="#gi-cal"/></svg>Забронювати зірку</button>
-  <button type="button" class="fab fab-alt" data-book data-type="Подія під ключ">Забронювати подію</button>
+  <button type="button" class="btn-primary" data-book>Забронювати зірку</button>
+  <button type="button" class="btn-ghost" data-book data-type="Подія під ключ">Забронювати подію</button>
 </div>
 
 <div class="lb" id="lb" aria-hidden="true"><img alt=""><button class="lb-x" aria-label="Закрити">×</button><button class="lb-p" aria-label="Попереднє">←</button><button class="lb-n" aria-label="Наступне">→</button><div class="lb-count"></div></div>
@@ -2398,9 +2391,9 @@ const EARLY_BONUS = 'Бронюєте зараз — <b>обираєте з ві
     }finally{ sendBtn.disabled=false; }
   });
 
-  // floating CTA: after the hero, hidden near contacts
-  const fab=document.getElementById('fab'),contact=document.getElementById('contact');
-  const upd=()=>{fab.classList.toggle('on',scrollY>innerHeight*.8&&contact.getBoundingClientRect().top>innerHeight)};
+  // floating CTA: видно по всьому сайту, щойно людина рушила з першого екрана
+  const fab=document.getElementById('fab');
+  const upd=()=>{fab.classList.toggle('on',scrollY>innerHeight*.35)};
   addEventListener('scroll',upd,{passive:true});upd();
 
   // reliable muted autoplay (iOS Low Power Mode, Instagram/Telegram in-app browsers)
