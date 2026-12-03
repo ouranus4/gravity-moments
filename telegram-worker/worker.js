@@ -34,12 +34,19 @@ const ALLOWED = [
   'https://ouranus4.github.io'
 ];
 
+// Поля рівно ті, що є у формі на сайті. Якщо додати поле у форму
+// й забути тут — воно просто не доїде до Telegram, мовчки.
+// Поле company сюди НЕ входить: це пастка на ботів, див. нижче.
 const FIELDS = {
-  name:      { label: 'Імʼя',          max: 120 },
-  contact:   { label: 'Телефон',       max: 80 },
-  messenger: { label: 'Звʼязок',       max: 20 },
-  date:      { label: 'Дата події',    max: 40 },
-  comment:   { label: 'Коментар',      max: 2000 }
+  name:      { label: 'Імʼя',           max: 120 },
+  contact:   { label: 'Телефон',        max: 80 },
+  messenger: { label: 'Звʼязок',        max: 20 },
+  type:      { label: 'Подія',          max: 60 },
+  date:      { label: 'Дата події',     max: 40 },
+  guests:    { label: 'Гостей',         max: 20 },
+  svc:       { label: 'Формат роботи',  max: 60 },
+  org:       { label: 'Компанія',       max: 120 },
+  comment:   { label: 'Коментар',       max: 2000 }
 };
 
 // Межі для блоку розрахунку. Приходить він від клієнта, тому
@@ -112,6 +119,9 @@ export default {
 
     // Приховане поле, якого людина не бачить і не заповнює.
     // Заповнене — значить, це бот: мовчки вдаємо успіх.
+    // УВАГА: назву компанії клієнт вводить у поле org, а не company.
+    // Якщо назвати видиме поле company, кожна заявка з компанією
+    // тихо зникне — форма покаже «надіслано», у чат не прийде нічого.
     if (typeof body.company === 'string' && body.company.trim() !== '') {
       return reply({ ok: true }, 200, cors);
     }

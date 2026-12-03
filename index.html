@@ -161,6 +161,11 @@ video::-webkit-media-controls{display:none!important}
 .dlg-form input:focus,.dlg-form select:focus{border-color:var(--ink)}
 .dlg-form button{grid-column:1/-1;margin-top:10px;display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 28px;background:var(--blue);color:var(--paper);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;transition:background .3s}
 .dlg-form button:hover{background:var(--blue-2)}
+.dlg-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.dlg-status{grid-column:1/-1;margin:4px 0 0;min-height:20px;font-size:13px;line-height:1.4}
+.dlg-status.err{color:#a3312b}
+.dlg-status.ok{color:#2f6b3a}
+.dlg-form button[disabled]{opacity:.55;cursor:default}
 .dlg-alt{margin-top:16px;font-size:12.5px;color:var(--muted)}
 .dlg-alt a{color:var(--ink);border-bottom:1px solid var(--line)}
 
@@ -1514,7 +1519,7 @@ html.lit .bar{height:0}
     <p class="eyebrow">Заявка</p>
     <h3 id="dlgTitle">Розкажіть про <em>подію</em></h3>
     <p class="dlg-sub">Кілька деталей — і Марина повернеться з планом під ваш формат. Відповідаємо того ж дня.</p>
-    <form class="dlg-form" id="book">
+    <form class="dlg-form" id="book" novalidate>
       <label><span>Подія</span>
         <select name="type"><option>Новорічний корпоратив</option><option>Корпоратив</option><option>Весілля</option><option>Ювілей</option><option>День народження</option><option>Заручини</option><option>Гендер-паті</option><option>Відкриття бутика</option><option>Приватна вечірка</option></select></label>
       <label><span>Дата</span><input type="date" name="date"></label>
@@ -1522,9 +1527,14 @@ html.lit .bar{height:0}
         <select name="guests"><option>до 30</option><option selected>30–80</option><option>80–150</option><option>150–300</option><option>300+</option></select></label>
       <label><span>Послуга</span>
         <select name="svc"><option>Повна організація під ключ</option><option>Координація дня</option><option>Тільки підрядники й координація</option><option>Ще не знаю</option></select></label>
-      <label><span>Компанія</span><input type="text" name="company" placeholder="Назва або «приватна подія»"></label>
-      <label class="full"><span>Ваше ім’я</span><input type="text" name="name" autocomplete="given-name" placeholder="Як до вас звертатися"></label>
+      <label class="full"><span>Ваше ім’я</span><input type="text" name="name" required autocomplete="given-name" placeholder="Як до вас звертатися"></label>
+      <label><span>Телефон</span><input type="tel" name="contact" required inputmode="tel" autocomplete="tel" placeholder="+38 (067) 000-00-00"></label>
+      <label><span>Звʼязок</span>
+        <select name="messenger"><option>Telegram</option><option>WhatsApp</option><option>Viber</option><option>Дзвінок</option></select></label>
+      <label class="full"><span>Компанія</span><input type="text" name="org" placeholder="Назва або «приватна подія»"></label>
+      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit">Надіслати заявку <span>→</span></button>
+      <p class="dlg-status" id="bookStatus" role="status" aria-live="polite"></p>
     </form>
     <p class="dlg-alt">Або напишіть напряму: <a href="https://t.me/marina_philipenko" target="_blank" rel="noopener">@marina_philipenko</a> · <a href="tel:+380674097350">+38 (067) 409-73-50</a></p>
   </div>
@@ -2019,16 +2029,58 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
   document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',open));
   dlg.querySelector('[data-close]').addEventListener('click',close);
   dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
-  f.addEventListener('submit',e=>{
-    e.preventDefault();
+  // Куди йде заявка. Поки адреса порожня — працює запасний шлях
+  // через WhatsApp, тобто форма не ламається до розгортання Worker'а.
+  const FORM_ENDPOINT='';
+
+  const statusEl=document.getElementById('bookStatus');
+  const sendBtn=f.querySelector('button[type=submit]');
+  const say=(t,cls)=>{statusEl.textContent=t;statusEl.className='dlg-status'+(cls?' '+cls:'')};
+
+  const waText=()=>{
     const date=d.value?new Date(d.value+'T12:00').toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'}):'ще не визначена';
-    const name=f.querySelector('[name=name]').value.trim();
-    const msg=`Вітаю, Марино!${name?' Мене звати '+name+'.':''} Хочу порахувати подію.
-Подія: ${f.type.value}\nКомпанія: ${f.company.value.trim()||'—'}
-Дата: ${date}
-Гостей: ${f.guests.value}
-Формат роботи: ${f.svc.value}`;
-    window.open('https://wa.me/380674097350?text='+encodeURIComponent(msg),'_blank','noopener');
+    const nm=f.name.value.trim();
+    return 'Вітаю, Марино!'+(nm?' Мене звати '+nm+'.':'')+' Хочу порахувати подію.'
+      +'\nПодія: '+f.type.value
+      +'\nКомпанія: '+(f.org.value.trim()||'—')
+      +'\nДата: '+date
+      +'\nГостей: '+f.guests.value
+      +'\nФормат роботи: '+f.svc.value
+      +'\nТелефон: '+(f.contact.value.trim()||'—');
+  };
+  const toWhatsApp=()=>window.open('https://wa.me/380674097350?text='+encodeURIComponent(waText()),'_blank','noopener');
+
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const nm=f.name.value.trim(), ct=f.contact.value.trim();
+    if(!nm){say('Напишіть, будь ласка, імʼя.','err');f.name.focus();return}
+    if(ct.replace(/[^0-9]/g,'').length<9){say('Потрібен телефон, щоб Марина могла відповісти.','err');f.contact.focus();return}
+
+    if(!FORM_ENDPOINT){ say(''); toWhatsApp(); return; }
+
+    sendBtn.disabled=true; say('Надсилаємо…');
+    const payload={
+      name:nm, contact:ct,
+      messenger:f.messenger.value,
+      type:f.type.value,
+      date:d.value||'',
+      guests:f.guests.value,
+      svc:f.svc.value,
+      org:f.org.value.trim(),
+      company:f.company.value,
+      page:location.href.slice(0,400)
+    };
+    try{
+      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const out=await r.json().catch(()=>null);
+      if(!(r.ok&&out&&out.ok))throw new Error((out&&out.error)||r.status);
+      f.reset(); say('Готово — заявка в Марини. Відповість сьогодні.','ok');
+    }catch(err){
+      // Мовчазної втрати заявки бути не повинно: кажемо прямо
+      // й одразу відкриваємо WhatsApp тим самим текстом.
+      say('Не вдалося надіслати. Відкриваю WhatsApp — надішліть звідти.','err');
+      toWhatsApp();
+    }finally{ sendBtn.disabled=false; }
   });
 
   // floating CTA: after the hero, hidden near contacts
