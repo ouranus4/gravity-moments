@@ -9,3 +9,7 @@
 /цветовая палитра.jpg
 /шрифтовые пары на выбор.jpg
 new/events/
+
+# службові файли wrangler — кеш акаунта Cloudflare, не для публічного репозиторію
+telegram-worker/.wrangler/
+.wrangler/
