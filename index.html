@@ -2031,7 +2031,7 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
   dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
   // Куди йде заявка. Поки адреса порожня — працює запасний шлях
   // через WhatsApp, тобто форма не ламається до розгортання Worker'а.
-  const FORM_ENDPOINT='';
+  const FORM_ENDPOINT='https://gravity-form.medorionawards.workers.dev';
 
   const statusEl=document.getElementById('bookStatus');
   const sendBtn=f.querySelector('button[type=submit]');
@@ -2076,8 +2076,12 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
       if(!(r.ok&&out&&out.ok))throw new Error((out&&out.error)||r.status);
       f.reset(); say('Готово — заявка в Марини. Відповість сьогодні.','ok');
     }catch(err){
-      // Мовчазної втрати заявки бути не повинно: кажемо прямо
-      // й одразу відкриваємо WhatsApp тим самим текстом.
+      // not_configured — це наш власний стан: Worker стоїть, але токен
+      // бота ще не вставлений. Відвідувач у цьому не винен і помилки
+      // бачити не повинен — тихо ведемо його у WhatsApp, як і раніше.
+      if(String(err.message)==='not_configured'){ say(''); toWhatsApp(); return; }
+      // Будь-яка інша поломка — кажемо прямо. Мовчазної втрати
+      // заявки бути не повинно.
       say('Не вдалося надіслати. Відкриваю WhatsApp — надішліть звідти.','err');
       toWhatsApp();
     }finally{ sendBtn.disabled=false; }
