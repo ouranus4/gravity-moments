@@ -13,4 +13,7 @@ compatibility_date = "2026-09-12"
 # CHAT_ID не секрет — це просто номер групи. BOT_TOKEN секрет,
 # він ставиться командою wrangler secret put і сюди не пишеться.
 [vars]
-# CHAT_ID = "-100..."
+# Група «Gravity Moments — заявки з сайту»: Ольга, Марина, бот.
+# Це не секрет, просто номер чату.
+CHAT_ID = "-5534796428"
+ALLOWED_ORIGIN = "https://gravity-moments.com.ua,https://www.gravity-moments.com.ua,https://ouranus4.github.io"
