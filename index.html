@@ -1580,9 +1580,7 @@ html.lit .bar{height:0}
 <div class="cursor" id="cursor"></div><div class="cursor-ring" id="ring"><span>Дивитись</span></div>
 
 <div class="intro" id="loader" aria-hidden="true">
-  <div class="intro-stage" id="introStage"><video id="introVid" autoplay muted playsinline webkit-playsinline preload="auto" poster="video/tree-poster.jpg" width="1080" height="1920" disablepictureinpicture><source src="video/tree.mp4" type="video/mp4"></video></div>
   <span class="grain" aria-hidden="true"></span>
-  <div class="intro-snow" id="introSnow" aria-hidden="true"></div>
   <div class="intro-mark">
     <img class="intro-logo" src="img/logo.webp" alt="Gravity Moments" width="512" height="512">
     <span class="intro-name"><b>Gravity</b><i>Moments</i></span>
@@ -1665,17 +1663,6 @@ html.lit .bar{height:0}
       <a href="#contact" class="btn-ghost">Безкоштовна консультація</a>
     </div>
     <p class="hd-bonus" id="hdBonus" hidden></p>
-    <a class="hero-stars" href="#about">
-      <span class="hs-faces" aria-hidden="true">
-        <img class="hs-me" src="img/marina-face.webp" alt="" loading="lazy" width="420" height="420">
-        <img src="img/st/polyakova.webp" alt="" loading="lazy" width="440" height="440">
-        <img src="img/st/osadcha.webp" alt="" loading="lazy" width="440" height="440">
-        <img src="img/st/horbunov.webp" alt="" loading="lazy" width="440" height="440">
-        <img src="img/st/ohnievych.webp" alt="" loading="lazy" width="440" height="440">
-        <img src="img/st/tayanna.webp" alt="" loading="lazy" width="440" height="440">
-      </span>
-      <span class="hs-txt"><b>Марина Філіпенко</b> — 15 років в організації подій. Артисти <b>напряму</b>, без посередників.</span>
-    </a>
   </div>
   <div class="hero-foot"><span>Новорічні корпоративи · Весілля · Ювілеї · Відкриття</span><span class="scroll-hint">Гортайте <i></i></span></div>
 </section>
@@ -1939,56 +1926,22 @@ html.lit .bar{height:0}
 
 <script>
 
-// intro: real loading progress, then the arch opens into the hero
+// intro: коротка марка, далі одразу перший екран
 (()=>{
   const L=document.getElementById('loader');if(!L)return;
   const mark=L.querySelector('.intro-mark');
   const root=document.documentElement;
-  // напис тримається на екрані рівно стільки, щоб його встигли прочитати,
-  // далі гасне — і аж тоді відкривається перший екран
-  const HOLD=6200, FADE=900;
+  // без ялинки тримати людину на темному екрані нема заради чого:
+  // марка встигає прочитатись, і сайт одразу відкривається
+  const HOLD=1400, FADE=700;
   let fired=false;
   const t0=performance.now();
 
-  const snow=document.getElementById('introSnow');
-  if(snow&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    let h='';
-    for(let i=0;i<16;i++){
-      h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;--dx:'+((Math.random()*60-30)|0)+'px;'
-        +'animation-duration:'+(7+Math.random()*7).toFixed(1)+'s;'
-        +'animation-delay:'+(-Math.random()*9).toFixed(1)+'s;'
-        +'width:'+(2+Math.random()*2).toFixed(1)+'px;height:'+(2+Math.random()*2).toFixed(1)+'px"></i>';
-    }
-    snow.innerHTML=h;
-  }
-
-  // ялинка догоряє до зірки — і аж тоді відкривається перший екран
-  // ялинка — анімована картинка, а не відео: її не блокує ні режим
-  // енергозбереження, ні політики автозапуску
-  // Ялинка — відео 1080x1920. Якщо телефон відмовиться його програвати
-  // (Safari, режим енергозбереження), через 1,3 с підставляємо ту саму
-  // анімацію картинкою WebP — її не блокує жодна політика автозапуску.
+  // відео першого екрана починає вантажитись ще під маркою
   (()=>{const hv=document.querySelector('.hero-vid');
     if(hv){hv.preload='auto';const p=hv.play();if(p&&p.catch)p.catch(()=>{});}
   })();
-  const ANIM=5200;
-  let vid=document.getElementById('introVid');
-  const stage=document.getElementById('introStage');
-  const fallback=()=>{
-    if(!stage||stage.dataset.fb)return; stage.dataset.fb='1';
-    const img=document.createElement('img');
-    img.id='introVid'; img.alt=''; img.decoding='async';
-    img.width=720; img.height=1280; img.src='video/tree-anim.webp';
-    stage.innerHTML=''; stage.appendChild(img);
-    setTimeout(run,ANIM);
-  };
-  if(vid){
-    vid.addEventListener('ended',()=>run(),{once:true});
-    vid.addEventListener('error',fallback,{once:true});
-    const kick=vid.play(); if(kick&&kick.catch)kick.catch(()=>{});
-    setTimeout(()=>{ if(!fired&&vid&&vid.currentTime<.1)fallback(); },1300);
-    setTimeout(()=>{ if(!fired&&vid&&vid.currentTime>=.1)run(); },ANIM+900);
-  }else{setTimeout(run,ANIM);}
+
   const run=()=>{
     if(fired)return;fired=true;
     mark.classList.add('out');
@@ -2002,7 +1955,7 @@ html.lit .bar{height:0}
   };
   const start=()=>setTimeout(run,Math.max(0,HOLD-(performance.now()-t0)));
   if(document.readyState==='complete')start();else addEventListener('load',start);
-  setTimeout(run,7000);
+  setTimeout(run,3000);   // страхування: нічого не має тримати людину довше
 })();
 
 // nav state
