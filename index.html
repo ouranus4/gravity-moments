@@ -362,7 +362,7 @@ section{position:relative}
 }
 
 /* ---------- CONTACT ---------- */
-.contact{background:radial-gradient(80% 60% at 92% 4%, rgba(216,176,106,.22), transparent 62%),linear-gradient(158deg,#22317a 0%,#141d4e 48%,#0b1026 100%);color:#fff;overflow:hidden;padding:clamp(90px,11vw,160px) 0 0}
+.contact{background:radial-gradient(76% 56% at 92% 4%, rgba(216,176,106,.12), transparent 60%),linear-gradient(158deg,#0b1026 0%,#070b1c 48%,#04060e 100%);color:#fff;overflow:hidden;padding:clamp(90px,11vw,160px) 0 0}
 .contact-grid{display:grid;grid-template-columns:7fr 5fr;gap:50px;align-items:end}
 .contact .display{font-size:clamp(44px,7.8vw,120px)}
 .contact-sub{margin-top:28px;font-size:15px;color:rgba(244,242,238,.7);max-width:420px}
@@ -1363,31 +1363,47 @@ html.lit .bar{height:0}
     linear-gradient(180deg,rgba(10,15,36,.5),rgba(7,11,28,.75));
   box-shadow:0 0 0 1px rgba(216,176,106,.12) inset,0 18px 46px -22px rgba(216,176,106,.5)}
 .ny-count-lbl{font:700 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#f0d9a8}
-.ny-clock{display:flex;align-items:flex-start;justify-content:space-between;
-  gap:clamp(2px,.6vw,10px);margin-top:12px;width:100%}
-.ny-u{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;flex:1 1 0}
-.ny-u b{font-family:var(--serif);font-weight:500;font-size:clamp(30px,8vw,56px);line-height:1;
-  color:#f3dfb2;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
-  text-shadow:0 0 22px rgba(216,176,106,.55)}
-.ny-u i{font:600 8px/1 var(--sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;
-  color:rgba(240,217,168,.75);white-space:nowrap}
-.ny-sep{font-family:var(--serif);font-size:clamp(22px,5.6vw,40px);line-height:1.15;
-  color:rgba(216,176,106,.55);flex:0 0 auto;
-  animation:nyTick 1s steps(1) infinite}
-@keyframes nyTick{0%,49%{opacity:1}50%,100%{opacity:.2}}
-.ny-count b{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.4vw,76px);line-height:1.04;
-  color:#f0dcb0;font-variant-numeric:tabular-nums}
+/* перекидний календар: кремова картка з лінією перегину */
+.ny-clock{display:flex;align-items:stretch;justify-content:center;
+  gap:clamp(5px,.8vw,11px);margin-top:14px;width:100%}
+.ny-u{position:relative;flex:1 1 0;min-width:0;aspect-ratio:1/1.32;
+  display:flex;align-items:center;justify-content:center;
+  padding-bottom:clamp(13px,1.9vw,20px);
+  border-radius:clamp(7px,.95vw,13px);overflow:hidden;
+  background:linear-gradient(180deg,#f7f4ec 0%,#efebe0 49.7%,#e4dfd2 50.3%,#f3efe6 100%);
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.85),
+             0 0 0 1px rgba(216,176,106,.4),
+             0 1px 0 rgba(255,255,255,.6) inset}
+.ny-u::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  background:rgba(11,16,38,.2)}
+.ny-clock .ny-u b{font-family:var(--serif);font-weight:300;font-size:clamp(30px,6.2vw,56px);line-height:1;
+  color:#141d4e;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;text-shadow:none}
+.ny-u i{position:absolute;left:0;right:0;bottom:clamp(7px,1vw,12px);text-align:center;
+  font:600 clamp(7px,.75vw,9px)/1 var(--sans);font-style:normal;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(20,29,78,.58);white-space:nowrap}
+.ny-sep{display:none}
 .ny-count-sub{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#cdb482}
 
+.ny-keys{margin-top:clamp(50px,6vw,84px)}
+.ny-keys .eyebrow{color:#e0c48a}
+.ny-keys-h{font-family:var(--serif);font-weight:200;font-size:clamp(23px,3.2vw,40px);line-height:1.18;
+  letter-spacing:-.01em;color:#f6f2e8;margin:14px 0 clamp(26px,3vw,40px);max-width:22ch}
+.ny-keys-h em{font-style:italic;font-weight:300;color:#e8d7af}
 .ny-grid{list-style:none;margin:0;padding:0;display:grid;gap:1px;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
-.ny-grid li{background:#080d20;padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:9px;
-  min-width:0;transition:background .45s}
+.ny-grid li{background:#080d20;padding:clamp(20px,2.2vw,28px);display:flex;align-items:flex-start;
+  gap:clamp(14px,1.6vw,20px);min-width:0;transition:background .45s}
 .ny-grid li:hover{background:#0c1430}
+.ny-grid li>div{display:flex;flex-direction:column;gap:7px;min-width:0}
+.ny-ic{width:clamp(46px,4.6vw,62px);height:auto;aspect-ratio:1;object-fit:contain;flex:0 0 auto;
+  filter:brightness(0) saturate(100%) invert(79%) sepia(28%) saturate(560%) hue-rotate(344deg) brightness(95%) contrast(90%);
+  opacity:.95}
 .ny-grid b{font-family:var(--serif);font-weight:500;font-size:clamp(14px,1.35vw,16.5px);line-height:1.3;
   text-transform:uppercase;letter-spacing:.13em;color:#f6f2e8}
 .ny-grid span{font-size:13.5px;line-height:1.64;color:rgba(238,241,251,.7)}
+.ny-plus{margin-top:clamp(20px,2.4vw,30px);max-width:72ch;font-size:14.5px;line-height:1.7;
+  color:rgba(238,241,251,.74)}
 
 .ny-foot{display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center;justify-content:space-between}
 .ny-dates{display:flex;align-items:flex-start;gap:11px;max-width:58ch;
@@ -1396,17 +1412,19 @@ html.lit .bar{height:0}
   box-shadow:0 0 11px rgba(224,196,138,.9);animation:garland 2.4s ease-in-out infinite}
 .ny-cta{flex:0 0 auto}
 
-@media(max-width:1000px){.ny-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){
-  .ny-head{grid-template-columns:1fr}
-  .ny-count{align-self:stretch;width:100%}
-  .ny-count-lbl{align-self:flex-start}
-}
-@media(max-width:560px){.ny-grid{grid-template-columns:1fr}}
+
+.ny-head{grid-template-columns:1fr !important;gap:clamp(26px,3.2vw,40px)}
+.ny-count{align-self:stretch;width:100%;max-width:560px}
+.ny-count-lbl{align-self:flex-start}
+@media(max-width:700px){.ny-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
   .ny-garland,.ny-dates i{animation:none}
   .ny-snow{display:none}
 }
+.foot a{color:inherit;text-decoration:none;opacity:.75;transition:opacity .3s}
+.foot a:hover{opacity:1}
+.dlg-consent{grid-column:1/-1;margin:2px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.dlg-consent a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%234a6ddf' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M43.6 24.2A15 15 0 1 0 43.6 43.8H47.4V34.6H37.6'/%3E%3Cellipse cx='32' cy='34' rx='28.5' ry='10.5' transform='rotate(-21 32 34)' stroke-width='2.4'/%3E%3C/g%3E%3Ccircle cx='58.4' cy='23.6' r='3.4' fill='%234a6ddf'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://ouranus4.github.io/gravity-moments/">
@@ -1444,20 +1462,19 @@ html.lit .bar{height:0}
     <a href="#ny">Корпоративи</a>
     <a href="#stars">Зірки</a>
     <a href="#showreel">Відео з подій</a>
-    <a href="#how">Як працюємо</a>
     <a href="#about">Про Марину</a>
+    <a href="#faq">Питання</a>
     <a href="#contact">Контакти</a>
   </nav>
   <a href="https://t.me/marina_philipenko" target="_blank" rel="noopener" class="nav-cta">Написати →</a>
   <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
 </header>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#events">Свята</a>
+  <a href="#ny">Корпоративи</a>
   <a href="#stars">Зірки</a>
-  <a href="#gallery">Галерея</a>
-  <a href="#reels">Відео</a>
-  <a href="#how">Як працюємо</a>
+  <a href="#showreel">Відео з подій</a>
   <a href="#about">Про Марину</a>
+  <a href="#faq">Питання</a>
   <a href="#contact">Контакти</a>
 </div>
 
@@ -1535,6 +1552,7 @@ html.lit .bar{height:0}
       <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit">Надіслати заявку <span>→</span></button>
       <p class="dlg-status" id="bookStatus" role="status" aria-live="polite"></p>
+        <p class="dlg-consent">Надсилаючи заявку, ви погоджуєтесь із <a href="privacy.html" target="_blank" rel="noopener">політикою конфіденційності</a>.</p>
     </form>
     <p class="dlg-alt">Або напишіть напряму: <a href="https://t.me/marina_philipenko" target="_blank" rel="noopener">@marina_philipenko</a> · <a href="tel:+380674097350">+38 (067) 409-73-50</a></p>
   </div>
@@ -1564,14 +1582,19 @@ html.lit .bar{height:0}
       </div>
     </div>
 
-    <ul class="ny-grid">
-      <li class="reveal"><b>Площадка на вашу кількість</b><span>Ресторан, лофт або заміський комплекс під 30, 150 чи 400 людей. Перевіряємо звук, підʼїзд і що саме входить в оренду.</span></li>
-      <li class="reveal"><b>Документи й безготівка</b><span>Договір, рахунок, акт. Працюємо з ФОП і ТОВ. Кошторис по рядках — у вигляді, який не доведеться переписувати для бухгалтерії.</span></li>
-      <li class="reveal"><b>Програма під компанію</b><span>Ведучий говорить про вашу команду, а не загальні тости. Нагородження співробітників, підсумки року, інтерактив замість конкурсів.</span></li>
-      <li class="reveal"><b>Артисти й шоу</b><span>Від кавер-гурту до хедлайнера. Гонорар платите артисту напряму, без нашої націнки — ми домовляємось і закриваємо райдер.</span></li>
-      <li class="reveal"><b>Таймінг робочого дня</b><span>Коли люди виходять з офісу, коли фуршет, коли офіційна частина, коли трансфер додому. Розписано по годинах заздалегідь.</span></li>
-      <li class="reveal"><b>Координація на місці</b><span>Весь вечір поруч людина, яка вирішує питання. Керівництву не треба нічого контролювати — воно теж гість.</span></li>
-    </ul>
+    <div class="ny-keys">
+      <p class="eyebrow reveal">Під ключ</p>
+      <h3 class="ny-keys-h reveal">Ми беремо подію повністю на себе — <em>щоб ви просто святкували</em></h3>
+      <ul class="ny-grid">
+        <li class="reveal"><img class="ny-ic" src="img/ic/venue.webp" alt="" loading="lazy" width="420" height="420"><div><b>Площадки</b><span>Ресторан, лофт або заміський комплекс під 30, 150 чи 400 людей. Перевіряємо звук, підʼїзд і що саме входить в оренду.</span></div></li>
+        <li class="reveal"><img class="ny-ic" src="img/ic/artist.webp" alt="" loading="lazy" width="420" height="420"><div><b>Артисти</b><span>Від кавер-гурту до хедлайнера. Гонорар платите артисту напряму, без нашої націнки — ми домовляємось і закриваємо райдер.</span></div></li>
+        <li class="reveal"><img class="ny-ic" src="img/ic/host.webp" alt="" loading="lazy" width="420" height="420"><div><b>Ведучі й програма</b><span>Ведучий говорить про вашу команду, а не загальні тости. Нагородження співробітників, підсумки року, інтерактив замість конкурсів.</span></div></li>
+        <li class="reveal"><img class="ny-ic" src="img/ic/decor.webp" alt="" loading="lazy" width="420" height="420"><div><b>Декор і флористика</b><span>Оформлення залу, фотозона і сцена під формат вечора. Узгоджуємо ескіз до того, як щось замовляти.</span></div></li>
+        <li class="reveal"><img class="ny-ic" src="img/ic/tech.webp" alt="" loading="lazy" width="420" height="420"><div><b>Техніка і світло</b><span>Звук, світло, екрани та сцена. Перевіряємо все на площадці заздалегідь, а не в день заходу.</span></div></li>
+        <li class="reveal"><img class="ny-ic" src="img/ic/catering.webp" alt="" loading="lazy" width="420" height="420"><div><b>Кейтеринг і бар</b><span>Меню, напої та розсадка гостей. Враховуємо смаки, алергії й бюджет на людину.</span></div></li>
+      </ul>
+      <p class="ny-plus reveal">А ще на нас — договір, рахунок і акт для ФОП чи ТОВ, таймінг дня по годинах і координатор, який весь вечір поруч. Вам не треба нікому дзвонити й нічого контролювати.</p>
+    </div>
 
     <div class="ny-foot reveal">
       <p class="ny-dates"><i aria-hidden="true"></i>На грудень лишились окремі будні дати. Корпоративи на січень–лютий беремо спокійно — і це помітно дешевше.</p>
@@ -1579,23 +1602,6 @@ html.lit .bar{height:0}
     </div>
   </div>
 </section>
-
-<!-- PROMISE -->
-<section class="promise wrap" id="how">
-  <p class="eyebrow">Як ми працюємо</p>
-  <p class="manifesto" id="manifesto">Ми беремо подію під ключ — <em>щоб ви просто святкували.</em></p>
-
-  <ul class="chain reveal">
-    <li><img class="chain-ic" src="img/ic/venue.webp" alt="" loading="lazy" width="420" height="420"><b>Площадки</b></li>
-    <li><img class="chain-ic" src="img/ic/artist.webp" alt="" loading="lazy" width="420" height="420"><b>Артисти</b></li>
-    <li><img class="chain-ic" src="img/ic/decor.webp" alt="" loading="lazy" width="420" height="420"><b>Декоратори</b></li>
-    <li><img class="chain-ic" src="img/ic/tech.webp" alt="" loading="lazy" width="420" height="420"><b>Техніка</b></li>
-    <li><img class="chain-ic" src="img/ic/catering.webp" alt="" loading="lazy" width="420" height="420"><b>Кейтеринг</b></li>
-    <li><img class="chain-ic" src="img/ic/host.webp" alt="" loading="lazy" width="420" height="420"><b>Ведучі</b></li>
-  </ul>
-  <p class="orbit-note reveal">Площадки, артисти, декор, техніка, кейтеринг і ведучі — усе це ми збираємо й тримаємо самі. Вам не треба нікому дзвонити, нічого звіряти й нічого контролювати.</p>
-</section>
-
 
 <!-- SHOWREEL -->
 <section class="reels wrap" id="showreel">
@@ -1635,54 +1641,7 @@ html.lit .bar{height:0}
 
 </section>
 
-<!-- BRIDE MORNING -->
-<section class="bride" id="budget">
-  <div class="bride-stick">
-    <div class="bride-media">
-      <video data-src="video/gala2.mp4" poster="video/gala2.webp" muted loop playsinline autoplay preload="none" aria-label="Церемонія Business GRAVITY"></video>
-      <span class="stamp">Під ключ</span>
-    </div>
-    <div class="bride-text">
-      <p class="eyebrow">Що ми беремо на себе</p>
-      <h2>Вам лишається <em>лише святкувати</em></h2>
-      <p>Ви приходите на готове. Усе, що між ідеєю і першим тостом, — наша робота: домовитись, перевірити, привезти, зібрати і простежити, щоб усе сталося вчасно. Навіть якщо ви вже обрали ресторан самі — підкажемо, що варто врахувати до підписання.</p>
-      <ol class="bride-steps" id="brideSteps">
-        <li><b>01</b>Локація, підрядники, договори й дати</li>
-        <li><b>02</b>Декор, флористика, світло і сцена</li>
-        <li><b>03</b>Кейтеринг, бар і розсадка гостей</li>
-        <li><b>04</b>Артисти, ведучий і шоу-програма</li>
-        <li><b>05</b>Координація дня — від монтажу до вивозу</li>
-        <li><b>06</b>Консультація по ресторану й локації: звук, підʼїзд, що входить в оренду</li>
-      </ol>
-      <p class="gm-note">Хочете подивитись, як це виглядає на практиці —.</p>
-    </div>
-  </div>
-</section>
-
-
 <!-- SHOWCASE -->
-
-<!-- DIFFERENCE (dark with arc) -->
-<section class="dark">
-  <div class="dark-bg"></div>
-  <div class="big-name" aria-hidden="true">Gravity<span class="it">moments</span></div>
-  <div class="diff">
-    <div class="reveal">
-      <span class="tag">Головне</span>
-      <h2>Свято із зіркою — не обовʼязково дорого</h2>
-      <p>Більшість думає, що запросити відомого артиста можуть лише ті, хто знімає палац на триста гостей. Насправді все залежить від дати, формату й того, хто домовляється.</p>
-      <p style="margin-top:16px">Ми спілкуємось з артистами та їхнім менеджментом напряму. Без ланцюга посередників, кожен із яких хоче свою частку. Тому зірка на вашому святі — питання не стільки грошей, скільки правильних контактів і вчасно заброньованої дати.</p>
-      <a href="#stars" class="btn btn-light">Подивитись, кого можемо запросити <span>→</span></a>
-    </div>
-    <div class="oval diff-oval reveal"><img src="img/st/polyakova.webp" alt="Оля Полякова" loading="lazy"></div>
-    <div class="reveal">
-      <span class="tag">Як ми працюємо</span>
-      <h2>Напряму — з площадками, декором і артистами</h2>
-      <p>Площадки, декоратори, техніка, кейтеринг і артисти — це наші прямі контакти, напрацьовані роками на преміях і закритих клубах. Ми не перепродаємо нічого й нікого.</p>
-      <p style="margin-top:18px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--paper)">Скажіть дату й формат — підкажемо, що реально зробити саме для вас.</p>
-    </div>
-  </div>
-</section>
 
 <!-- STRIP -->
 <section class="strip" aria-label="Фото з подій">
@@ -1731,6 +1690,42 @@ html.lit .bar{height:0}
       <article class="gc reveal">
         <span class="gc-pic"><img src="img/st/dobrydnieva.webp" alt="Добриднєва" loading="lazy"><i aria-hidden="true">Д</i></span>
         <b>Добриднєва</b><span class="gc-tag">Співачка</span>
+      </article>
+      <article class="gc reveal">
+        <span class="gc-pic"><img src="img/st/osadcha.webp" alt="Катерина Осадча" loading="lazy"><i aria-hidden="true">КО</i></span>
+        <b>Катерина Осадча</b><span class="gc-tag">Ведуча вечора</span>
+      </article>
+      <article class="gc reveal">
+        <span class="gc-pic"><img src="img/st/ohnievych.webp" alt="Злата Огнєвич" loading="lazy"><i aria-hidden="true">ЗО</i></span>
+        <b>Злата Огнєвич</b><span class="gc-tag">Співачка</span>
+      </article>
+      <article class="gc reveal">
+        <span class="gc-pic"><img src="img/st/tayanna.webp" alt="TAYANNA" loading="lazy"><i aria-hidden="true">T</i></span>
+        <b>TAYANNA</b><span class="gc-tag">Співачка</span>
+      </article>
+      <article class="gc reveal">
+        <span class="gc-pic"><img src="img/st/alyosha.webp" alt="ALYOSHA" loading="lazy"><i aria-hidden="true">A</i></span>
+        <b>ALYOSHA</b><span class="gc-tag">Співачка</span>
+      </article>
+      <article class="gc reveal">
+        <span class="gc-pic"><img src="img/st/alekseev.webp" alt="ALEKSEEV" loading="lazy"><i aria-hidden="true">A</i></span>
+        <b>ALEKSEEV</b><span class="gc-tag">Співак</span>
+      </article>
+      <article class="gc reveal">
+        <span class="gc-pic"><img src="img/st/hardkiss.webp" alt="The Hardkiss" loading="lazy"><i aria-hidden="true">HK</i></span>
+        <b>The Hardkiss</b><span class="gc-tag">Гурт</span>
+      </article>
+      <article class="gc reveal">
+        <span class="gc-pic"><img src="img/st/omargalieva.webp" alt="Альона Омаргалієва" loading="lazy"><i aria-hidden="true">АО</i></span>
+        <b>Альона Омаргалієва</b><span class="gc-tag">Співачка</span>
+      </article>
+      <article class="gc reveal">
+        <span class="gc-pic"><img src="img/st/minelli.webp" alt="MINELLI" loading="lazy"><i aria-hidden="true">M</i></span>
+        <b>MINELLI</b><span class="gc-tag">Співачка</span>
+      </article>
+      <article class="gc reveal">
+        <span class="gc-pic"><i aria-hidden="true">ЛЛ</i></span>
+        <b>Ліда Лі</b><span class="gc-tag">Співачка</span>
       </article>
   </div>
 
@@ -1785,7 +1780,7 @@ html.lit .bar{height:0}
     </div>
   </div>
   <div class="footer-word" aria-hidden="true">Gravity Moments</div>
-  <div class="foot"><span>© 2026 Gravity Moments · організація подій</span><span>Київ — Львів — Одеса — Дніпро — вся Україна</span></div>
+  <div class="foot"><span>© 2026 Gravity Moments · організація подій</span><a href="privacy.html">Політика конфіденційності</a></div>
 </section>
 
 <script>
@@ -1911,6 +1906,7 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
 (()=>{
   // manifesto: split into words that light up while scrolling
   const man=document.getElementById('manifesto');
+  if(!man)return;
   (function split(el){[...el.childNodes].forEach(n=>{
     if(n.nodeType!==3){split(n);return}
     const f=document.createDocumentFragment();
@@ -1919,8 +1915,6 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
   })})(man);
   const words=[...man.querySelectorAll('.w')];
 
-  const bride=document.getElementById('budget'),col=bride.querySelector('img,video'),steps=[...document.querySelectorAll('#brideSteps li')];
-  const wide=()=>innerWidth>820;
   const clamp=v=>Math.min(1,Math.max(0,v));
 
   function onScroll(){
@@ -1928,11 +1922,6 @@ strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.web
     const r=man.getBoundingClientRect();
     const k=Math.round(clamp((vh*.8-r.top)/(r.height+vh*.3))*words.length);
     words.forEach((w,i)=>w.classList.toggle('on',i<k));
-
-    const bb=bride.getBoundingClientRect();
-    const bp=wide()?clamp(-bb.top/(bb.height-vh)*1.15):clamp((vh*.9-bb.top)/(vh*1.1));
-    col.style.setProperty('--r',(bp*100).toFixed(1));
-    steps.forEach((li,i)=>li.classList.toggle('on',bp>=i/steps.length*.85));
 
   }
   addEventListener('resize',onScroll);
