@@ -1550,7 +1550,11 @@ html.lit .bar{height:0}
   .hero-dates{margin-top:14px}
   .hd-head{margin-bottom:9px}
   .hd-note{display:none}
-  .hero-cta .btn-ghost{display:none}
+  .hero-cta .hero-cta-ask{display:none}
+  .hero-cta{flex-direction:row;align-items:stretch;max-width:none;gap:9px}
+  .hero-cta .btn-primary,.hero-cta #hdBookEvent{flex:1 1 0;min-width:0;justify-content:center;
+    padding-left:10px;padding-right:10px;font-size:12px;letter-spacing:.01em;text-align:center}
+  .hero-cta .btn-primary .btn-ic,.hero-cta .btn-primary>span:last-child{display:none}
 }
 
 /* ---- перший екран на телефоні: повітря під маркою, нижчий кадр ---- */
@@ -1667,7 +1671,8 @@ html.lit .bar{height:0}
     </div>
     <div class="hero-cta">
       <button type="button" class="btn-primary" id="hdBook" data-book><svg class="btn-ic" aria-hidden="true"><use href="#gi-cal"/></svg><span class="hdb-t">Забронювати дату</span> <span>→</span></button>
-      <a href="#contact" class="btn-ghost">Безкоштовна консультація</a>
+      <button type="button" class="btn-ghost" id="hdBookEvent" data-book data-type="Подія під ключ">Забронювати подію</button>
+      <a href="#contact" class="btn-ghost hero-cta-ask">Безкоштовна консультація</a>
     </div>
     <p class="hd-bonus" id="hdBonus" hidden></p>
   </div>
@@ -1686,7 +1691,7 @@ html.lit .bar{height:0}
     <p class="dlg-sub">Кілька деталей — і Марина повернеться з планом під ваш формат. Відповідаємо того ж дня.</p>
     <form class="dlg-form" id="book" novalidate>
       <label><span>Подія</span>
-        <select name="type"><option>Зірка на корпоратив</option><option>Подія 2027 — рання бронь</option><option>Новорічний корпоратив</option><option>Корпоратив</option><option>Весілля</option><option>Ювілей</option><option>День народження</option><option>Заручини</option><option>Гендер-паті</option><option>Відкриття бутика</option><option>Приватна вечірка</option></select></label>
+        <select name="type"><option>Зірка на корпоратив</option><option>Подія 2027 — рання бронь</option><option>Подія під ключ</option><option>Новорічний корпоратив</option><option>Корпоратив</option><option>Весілля</option><option>Ювілей</option><option>День народження</option><option>Заручини</option><option>Гендер-паті</option><option>Відкриття бутика</option><option>Приватна вечірка</option></select></label>
       <label><span>Дата</span><input type="date" name="date"></label>
       <label><span>Гостей</span>
         <select name="guests"><option>до 30</option><option selected>30–80</option><option>80–150</option><option>150–300</option><option>300+</option></select></label>
@@ -1866,10 +1871,6 @@ html.lit .bar{height:0}
       <article class="gc reveal">
         <span class="gc-pic"><img src="img/st/omargalieva.webp" alt="Альона Омаргалієва" loading="lazy"><i aria-hidden="true">АО</i></span>
         <b>Альона Омаргалієва</b><span class="gc-tag">Співачка</span>
-      </article>
-      <article class="gc reveal">
-        <span class="gc-pic"><img src="img/st/minelli.webp" alt="MINELLI" loading="lazy"><i aria-hidden="true">M</i></span>
-        <b>MINELLI</b><span class="gc-tag">Співачка</span>
       </article>
       <article class="gc reveal">
         <span class="gc-pic"><i aria-hidden="true">ЛЛ</i></span>
@@ -2310,15 +2311,18 @@ const EARLY_BONUS = 'Бронюєте зараз — <b>обираєте з ві
 (()=>{
   const dlg=document.getElementById('bookDlg'),f=document.getElementById('book'),d=f.querySelector('[name=date]');
   d.min=new Date().toISOString().slice(0,10);
-  const open=()=>{
+  const open=(forced)=>{
     const t=f.querySelector('[name=type]');
     if(window.__pickedDate) d.value=window.__pickedDate;
-    if(t&&window.__pickedType) t.value=window.__pickedType;
+    const want=forced||window.__pickedType;
+    if(t&&want) t.value=want;
     if(!dlg.open){dlg.showModal();document.body.style.overflow='hidden'}
   };
   const close=()=>{dlg.close()};
   dlg.addEventListener('close',()=>{document.body.style.overflow=''});
-  document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',open));
+  document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',ev=>{
+    open(ev.currentTarget.dataset.type);
+  }));
   dlg.querySelector('[data-close]').addEventListener('click',close);
   dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
   // Куди йде заявка. Поки адреса порожня — працює запасний шлях
