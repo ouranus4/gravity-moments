@@ -1488,6 +1488,73 @@ html.lit .bar{height:0}
   .hero-stars{margin-top:22px}
 }
 
+/* ================= ЗІРКИ: КОМПОЗИЦІЯ ================= */
+.cast{position:relative;overflow:hidden;padding:clamp(70px,8vw,120px) 0 0;color:#fff;
+  background:
+    linear-gradient(180deg,#070b1c 0%,rgba(10,17,48,.86) 42%,#070b1c 100%),
+    url("img/stage.webp") center 30%/cover no-repeat,
+    #070b1c}
+.cast-head{position:relative;z-index:3;max-width:760px;margin-bottom:clamp(26px,3.4vw,44px)}
+.cast-head .eyebrow{color:#e0c48a}
+.cast-head .display{margin-top:16px}
+.cast-head .display em{color:var(--peri)}
+.cast-lead{margin-top:16px;font-size:clamp(14px,1.05vw,16.5px);line-height:1.7;
+  color:rgba(232,237,252,.78);max-width:34em}
+
+.cast-stage{position:relative;width:100%;aspect-ratio:16/8;min-height:340px;
+  margin-bottom:clamp(86px,9vw,132px)}
+/* промінь малюємо, а не ріжемо з фото — тоді він завжди точно по центру */
+.cast-glow{position:absolute;left:50%;top:-10%;translate:-50% 0;
+  width:min(54%,760px);height:112%;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(255,240,206,.26) 0%,rgba(255,235,195,.11) 38%,
+    rgba(255,230,185,.035) 72%,transparent 100%);
+  clip-path:polygon(47% 0%,53% 0%,80% 100%,20% 100%);
+  filter:blur(16px)}
+.cast-stage::after{content:"";position:absolute;left:50%;bottom:-6%;translate:-50% 0;z-index:1;
+  width:min(62%,860px);height:34%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(240,217,168,.20),transparent 72%)}
+
+.cast-arc{position:absolute;inset:0}
+.ca{position:absolute;left:var(--x);bottom:var(--y);width:var(--s);height:auto;
+  translate:-50% 0;display:block;
+  transition:transform .55s cubic-bezier(.16,1,.3,1),filter .55s,opacity .55s}
+.ca.b{filter:brightness(.62) saturate(.82) contrast(1.02);opacity:.9;z-index:2}
+.ca.f{filter:brightness(.86) saturate(.95);opacity:.96;z-index:4}
+.cast-stage:hover .ca{filter:brightness(.5) saturate(.7);opacity:.72}
+.cast-stage .ca:hover{filter:none;opacity:1;transform:translateY(-10px) scale(1.07);z-index:9}
+
+.cast-me{position:absolute;left:50%;bottom:0;translate:-50% 0;z-index:6;
+  width:auto;height:94%;object-fit:contain;
+  filter:drop-shadow(0 34px 60px rgba(0,0,0,.72))}
+.cast-cap{position:absolute;left:50%;bottom:clamp(-72px,-6.6vw,-44px);translate:-50% 0;z-index:8;
+  margin:0;width:max-content;max-width:92vw;text-align:center}
+.cast-cap b{display:block;font-family:var(--serif);font-weight:400;
+  font-size:clamp(17px,1.7vw,24px);letter-spacing:.02em;color:#fff}
+.cast-cap span{display:block;margin-top:6px;font-size:9.5px;letter-spacing:.24em;
+  text-transform:uppercase;font-weight:600;color:#e0c48a}
+
+@media (max-width:980px){
+  .cast-stage{aspect-ratio:16/10.4}
+  .ca.b{--s:11.4% !important}
+  .ca.f{--s:14.6% !important}
+}
+@media (max-width:700px){
+  .cast-stage{aspect-ratio:auto;min-height:0;display:flex;flex-direction:column;align-items:center;
+    padding-top:10px;margin-bottom:0}
+  .cast-glow{top:-14px;width:86%;height:340px}
+  .cast-stage::after{bottom:auto;top:250px;width:84%;height:120px}
+  .cast-me{order:-2;position:relative;left:auto;bottom:auto;translate:none;
+    height:clamp(240px,62vw,300px);width:auto;margin:0 auto}
+  .cast-cap{order:-1;position:relative;left:auto;bottom:auto;translate:none;
+    width:auto;max-width:none;margin:14px 0 20px}
+  .cast-arc{position:relative;inset:auto;width:100%;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0 10px 10px}
+  .ca{position:static;left:auto;bottom:auto;width:100%;translate:none}
+  .ca.b,.ca.f{filter:brightness(.88) saturate(.92);opacity:1}
+  .cast-stage:hover .ca{filter:brightness(.88) saturate(.92);opacity:1}
+}
+@media (max-width:380px){.cast-arc{grid-template-columns:repeat(4,1fr)}}
+
 /* ---- перший екран: вибір дати ---- */
 .hero-dates{align-self:stretch;width:100%;max-width:560px;min-width:0;
   margin-top:clamp(20px,2.4vw,30px);opacity:0;transform:translateY(16px);
@@ -1666,6 +1733,42 @@ html.lit .bar{height:0}
   </div>
   <div class="hero-foot"><span>Новорічні корпоративи · Весілля · Ювілеї · Відкриття</span><span class="scroll-hint">Гортайте <i></i></span></div>
 </section>
+
+<!-- CAST -->
+<section class="cast" id="cast">
+  <div class="cast-head wrap">
+    <p class="eyebrow reveal">Зірки</p>
+    <h2 class="display reveal">Ми привозимо їх <em>напряму</em></h2>
+    <p class="cast-lead reveal">Без агентів і посередників. Гонорар артиста йде артисту, а не ланцюжку з трьох контор.</p>
+  </div>
+  <div class="cast-stage" id="castStage">
+    <span class="cast-glow" aria-hidden="true"></span>
+    <div class="cast-arc" aria-hidden="true">
+      <img class="ca b" src="img/cast/a01.webp" alt="" loading="lazy" width="600" height="600" style="--x:3.00%;--y:30.00%;--s:9.20%">
+      <img class="ca b" src="img/cast/a02.webp" alt="" loading="lazy" width="600" height="600" style="--x:12.40%;--y:31.40%;--s:9.20%">
+      <img class="ca b" src="img/cast/a05.webp" alt="" loading="lazy" width="600" height="600" style="--x:21.80%;--y:28.90%;--s:9.20%">
+      <img class="ca b" src="img/cast/a06.webp" alt="" loading="lazy" width="600" height="600" style="--x:31.20%;--y:30.80%;--s:9.20%">
+      <img class="ca b" src="img/cast/a07.webp" alt="" loading="lazy" width="600" height="600" style="--x:40.60%;--y:28.40%;--s:9.20%">
+      <img class="ca b" src="img/cast/a08.webp" alt="" loading="lazy" width="600" height="600" style="--x:50.00%;--y:31.10%;--s:9.20%">
+      <img class="ca b" src="img/cast/a09.webp" alt="" loading="lazy" width="600" height="600" style="--x:59.40%;--y:29.30%;--s:9.20%">
+      <img class="ca b" src="img/cast/a10.webp" alt="" loading="lazy" width="600" height="600" style="--x:68.80%;--y:31.50%;--s:9.20%">
+      <img class="ca b" src="img/cast/a11.webp" alt="" loading="lazy" width="600" height="600" style="--x:78.20%;--y:28.80%;--s:9.20%">
+      <img class="ca b" src="img/cast/a12.webp" alt="" loading="lazy" width="600" height="600" style="--x:87.60%;--y:30.60%;--s:9.20%">
+      <img class="ca b" src="img/cast/a13.webp" alt="" loading="lazy" width="600" height="600" style="--x:97.00%;--y:28.60%;--s:9.20%">
+      <img class="ca f" src="img/cast/a14.webp" alt="" loading="lazy" width="600" height="600" style="--x:4.50%;--y:1.48%;--s:12.60%">
+      <img class="ca f" src="img/cast/a15.webp" alt="" loading="lazy" width="600" height="600" style="--x:14.60%;--y:0.04%;--s:12.60%">
+      <img class="ca f" src="img/cast/a16.webp" alt="" loading="lazy" width="600" height="600" style="--x:24.70%;--y:1.66%;--s:12.60%">
+      <img class="ca f" src="img/cast/a17.webp" alt="" loading="lazy" width="600" height="600" style="--x:34.80%;--y:0.58%;--s:12.60%">
+      <img class="ca f" src="img/cast/a18.webp" alt="" loading="lazy" width="600" height="600" style="--x:65.20%;--y:1.90%;--s:12.60%">
+      <img class="ca f" src="img/cast/a19.webp" alt="" loading="lazy" width="600" height="600" style="--x:75.30%;--y:0.28%;--s:12.60%">
+      <img class="ca f" src="img/cast/a20.webp" alt="" loading="lazy" width="600" height="600" style="--x:85.40%;--y:1.36%;--s:12.60%">
+      <img class="ca f" src="img/cast/a21.webp" alt="" loading="lazy" width="600" height="600" style="--x:95.50%;--y:0.16%;--s:12.60%">
+    </div>
+    <img class="cast-me" src="img/cast/marina.webp" alt="Марина Філіпенко" width="428" height="1199">
+    <p class="cast-cap"><b>Марина Філіпенко</b><span>засновниця Gravity Moments · 15 років в організації подій</span></p>
+  </div>
+</section>
+
 <button type="button" class="fab" id="fab" data-book><svg class="fab-ic" aria-hidden="true"><use href="#gi-cal"/></svg>Забронювати дату заходу</button>
 
 <div class="lb" id="lb" aria-hidden="true"><img alt=""><button class="lb-x" aria-label="Закрити">×</button><button class="lb-p" aria-label="Попереднє">←</button><button class="lb-n" aria-label="Наступне">→</button><div class="lb-count"></div></div>
