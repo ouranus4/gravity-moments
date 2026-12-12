@@ -57,8 +57,33 @@ const CALC_MAX = { label: 80, options: 12, items: 10 };
 // Різати треба на своєму боці, інакше лід просто зникне.
 const TEXT_MAX = 3900;
 
+/* ---------- захист від спаму ----------
+   Адресу Worker'а видно у відкритому коді сторінки, тож знайти її може
+   будь-хто. Заголовки CORS від цього не рятують: їх перевіряє браузер,
+   а скрипт із curl їх просто ігнорує.
+
+   Рубежі, від дешевого до дорогого:
+     1. Origin мусить бути у списку — і бути взагалі
+     2. Підписаний талон віком від кількох секунд
+     3. Пастка company
+     4. Не більше 10 заявок з однієї адреси за годину
+     5. Довжина контакту, посилання не на своєму місці
+     6. Код країни телефону
+   -------------------------------------- */
+
+// Країни, з яких заявок не беремо. 'RU' = код +7.
+// Вимикається змінною BLOCK_COUNTRIES з порожнім значенням.
+const BLOCK_COUNTRIES = ['RU'];
+
+const MAX_PER_HOUR = 10;
+
+// Талон живе від 4 секунд до 3 годин: нижня межа проти ботів,
+// верхня — щоб відкрита з вечора вкладка ще працювала.
+const TOKEN_MIN_AGE_MS = 4 * 1000;
+const TOKEN_MAX_AGE_MS = 3 * 60 * 60 * 1000;
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     // Дозволені адреси можна перекрити змінною: кілька через кому.
     const allowed = (env.ALLOWED_ORIGIN || '').trim()
       ? env.ALLOWED_ORIGIN.split(',').map(v => v.trim()).filter(Boolean)
@@ -77,6 +102,18 @@ export default {
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: cors });
+    }
+
+    // Талон для форми. Сторінка просить його заздалегідь, щойно людина
+    // відкрила вікно заявки, щоб на момент відправки він уже «дозрів».
+    if (request.method === 'GET' && new URL(request.url).pathname === '/token') {
+      if (!allowed.includes(from)) {
+        return reply({ ok: false, error: 'forbidden_origin' }, 403, cors);
+      }
+      if (!env.BOT_TOKEN) {
+        return reply({ ok: false, error: 'not_configured' }, 500, cors);
+      }
+      return reply({ ok: true, t: await makeToken(env.BOT_TOKEN) }, 200, cors);
     }
 
     // Перевірка перед запуском: видно, чи прод-домен у списку
@@ -101,7 +138,10 @@ export default {
     // звідусіль і лише не віддає CORS-заголовок — тобто браузер
     // не може прочитати відповідь, а повідомлення в Telegram
     // уже пішло. Це відкриті двері для флуду в чат.
-    if (from && !allowed.includes(from)) {
+    // Було `if (from && ...)` — і запит зовсім БЕЗ цього заголовка
+    // проходив повз перевірку. Саме так стукає скрипт із curl: він
+    // Origin не шле взагалі. Тепер відсутній заголовок — теж відмова.
+    if (!allowed.includes(from)) {
       return reply({ ok: false, error: 'forbidden_origin' }, 403, cors);
     }
 
@@ -126,6 +166,17 @@ export default {
       return reply({ ok: true }, 200, cors);
     }
 
+    // Талон: підписаний нами час. Бот, що не виконує скрипти сторінки,
+    // взяти його не може, а той, що шле форму миттєво, не дочекається.
+    if (!(await checkToken(body.t, env.BOT_TOKEN))) {
+      return reply({ ok: false, error: 'bad_token' }, 403, cors);
+    }
+
+    const ip = request.headers.get('CF-Connecting-IP') || '';
+    if (ip && await tooOften(ip, ctx)) {
+      return reply({ ok: false, error: 'too_many' }, 429, cors);
+    }
+
     const data = {};
     for (const key of Object.keys(FIELDS)) {
       const raw = body[key];
@@ -133,6 +184,17 @@ export default {
     }
     if (!data.name || !data.contact) {
       return reply({ ok: false, error: 'missing_required' }, 400, cors);
+    }
+
+    const blocked = (env.BLOCK_COUNTRIES !== undefined)
+      ? env.BLOCK_COUNTRIES.split(',').map(v => v.trim().toUpperCase()).filter(Boolean)
+      : BLOCK_COUNTRIES;
+    const bad = looksLikeSpam(data, blocked);
+    if (bad) {
+      // Тихо: справжній відвідувач сюди не потрапляє, а боту не кажемо,
+      // яка саме перевірка його зупинила. Причина лишається в логах.
+      console.log('rejected:', bad, ip);
+      return reply({ ok: true }, 200, cors);
     }
 
     let text = format(data, body);
@@ -161,6 +223,111 @@ export default {
     return reply({ ok: true }, 200, cors);
   }
 };
+
+/* ---------- талон ---------- */
+
+// Ключ для підпису — не сам токен бота, а похідна від нього: окремої
+// змінної не треба, а якщо підпис колись розберуть, токен лишиться осторонь.
+async function signKey(botToken) {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey(
+    'raw', enc.encode(botToken), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+  );
+  const derived = await crypto.subtle.sign('HMAC', base, enc.encode('gravity-form-token-v1'));
+  return crypto.subtle.importKey(
+    'raw', derived, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+  );
+}
+
+async function makeToken(botToken) {
+  const ts = Date.now().toString(36);
+  const key = await signKey(botToken);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(ts));
+  return ts + '.' + hex(sig).slice(0, 32);
+}
+
+async function checkToken(t, botToken) {
+  if (typeof t !== 'string' || t.length > 100) return false;
+  const dot = t.indexOf('.');
+  if (dot < 1) return false;
+  const ts = t.slice(0, dot);
+  const key = await signKey(botToken);
+  const want = hex(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(ts))).slice(0, 32);
+  if (!sameTime(t.slice(dot + 1), want)) return false;
+  const made = parseInt(ts, 36);
+  if (!Number.isFinite(made)) return false;
+  const age = Date.now() - made;
+  return age >= TOKEN_MIN_AGE_MS && age <= TOKEN_MAX_AGE_MS;
+}
+
+function hex(buf) {
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Порівняння за сталий час: звичайне === видає відповідь тим швидше,
+// чим раніше розійшлись рядки, і за цим можна підбирати підпис.
+function sameTime(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+/* ---------- частота ---------- */
+
+// Лічильник живе в кеші Cloudflare — свій у кожному дата-центрі. Це не
+// точний підрахунок, а загата проти потоку з однієї адреси; зайвих
+// прив'язок і платних сховищ не треба.
+async function tooOften(ip, ctx) {
+  try {
+    const key = new Request('https://rate.gravity.internal/' + encodeURIComponent(ip));
+    const cache = caches.default;
+    const hit = await cache.match(key);
+    const n = hit ? (parseInt(await hit.text(), 10) || 0) : 0;
+    if (n >= MAX_PER_HOUR) return true;
+    const put = cache.put(key, new Response(String(n + 1), {
+      headers: { 'Cache-Control': 'max-age=3600', 'Content-Type': 'text/plain' }
+    }));
+    if (ctx && ctx.waitUntil) ctx.waitUntil(put); else await put;
+    return false;
+  } catch {
+    return false;   // кеш не має права блокувати живу заявку
+  }
+}
+
+/* ---------- ознаки спаму ---------- */
+
+const LINK = /(https?:\/\/|www\.|\.(ru|su|xyz|top|click|shop|online|site)\b)/i;
+
+// Російський номер — 11 цифр, що починаються з 7 або 8, а далі НЕ нуль.
+// Відсікати все, що з «8», не можна: частина українців досі пише свій
+// номер як «8 067 …», і там після вісімки йде нуль.
+function isRussian(digits) {
+  if (digits.length !== 11) return false;
+  if (digits[0] !== '7' && digits[0] !== '8') return false;
+  return digits[1] !== '0';
+}
+
+function looksLikeSpam(d, blockedCountries) {
+  if (LINK.test(d.name)) return 'link_in_name';
+  if (!/\p{L}/u.test(d.name)) return 'name_without_letters';
+
+  // У полі контакту буває і телефон, і @нік, і посилання на месенджер,
+  // тому вимагаємо лише цифри — рівно як форма на сайті.
+  const digits = d.contact.replace(/\D/g, '');
+  if (digits.length < 9) return 'contact_too_short';
+
+  // Код країни перевіряємо тільки коли це однозначно один номер:
+  // людина могла дати два контакти підряд, і тоді цифр більше.
+  if (digits.length === 11 && blockedCountries.includes('RU') && isRussian(digits)) {
+    return 'blocked_country:RU';
+  }
+
+  if ((d.comment.match(/https?:\/\//gi) || []).length > 1) return 'links_in_comment';
+  if (LINK.test(d.org)) return 'link_in_org';
+
+  return null;
+}
 
 /* ---------- допоміжне ---------- */
 

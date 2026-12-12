@@ -2341,6 +2341,35 @@ const EARLY_BONUS = 'Бронюєте зараз — <b>обираєте з ві
   // через WhatsApp, тобто форма не ламається до розгортання Worker'а.
   const FORM_ENDPOINT='https://gravity-form.medorionawards.workers.dev';
 
+  /* Талон. Приймач вимагає підписаний нами час: скрипт, що стукає
+     напряму, взяти його не може, а той, що шле форму миттєво, не
+     дочекається. Просимо заздалегідь — щойно людина торкнулась
+     сторінки, — щоб на момент відправки він уже «дозрів».
+     Якщо приймач талонів ще не вміє, заявка йде без нього, як раніше. */
+  let formToken=null, formTokenAt=0, tokenPromise=null;
+  const askToken=()=>{
+    if(tokenPromise) return tokenPromise;
+    if(!FORM_ENDPOINT) return Promise.resolve();
+    tokenPromise=fetch(FORM_ENDPOINT.replace(/\/+$/,'')+'/token',{headers:{'Accept':'application/json'}})
+      .then(r=>r.json())
+      .then(res=>{ if(res&&res.ok&&res.t){ formToken=res.t; formTokenAt=Date.now(); } })
+      .catch(()=>{});
+    return tokenPromise;
+  };
+  addEventListener('pointerdown',askToken,{once:true,passive:true});
+  addEventListener('keydown',askToken,{once:true});
+
+  // Приймач вимагає талон віком від 4 секунд і не старший за 3 години.
+  // Швидше — чекаємо залишок, а не відмовляємо. Старший — беремо новий:
+  // вкладка могла провисіти відкритою півдня.
+  const tokenReady=async()=>{
+    if(formToken && Date.now()-formTokenAt > 2*60*60*1000){ formToken=null; tokenPromise=null; }
+    await askToken();
+    if(!formToken) return;
+    const left=5000-(Date.now()-formTokenAt);
+    if(left>0) await new Promise(r=>setTimeout(r,left));
+  };
+
   const statusEl=document.getElementById('bookStatus');
   const sendBtn=f.querySelector('button[type=submit]');
   const say=(t,cls)=>{statusEl.textContent=t;statusEl.className='dlg-status'+(cls?' '+cls:'')};
@@ -2367,7 +2396,11 @@ const EARLY_BONUS = 'Бронюєте зараз — <b>обираєте з ві
     if(!FORM_ENDPOINT){ say(''); toWhatsApp(); return; }
 
     sendBtn.disabled=true; say('Надсилаємо…');
+    // Спершу дочікуємось талона, і тільки потім складаємо заявку:
+    // якщо покласти його раніше, у тілі лишиться порожнє поле.
+    await tokenReady();
     const payload={
+      t:formToken||'',
       name:nm, contact:ct,
       messenger:f.messenger.value,
       type:f.type.value,
