@@ -10,7 +10,7 @@
 <meta http-equiv="Expires" content="0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Noto+Serif:wght@400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f6f4ef;
@@ -1848,6 +1848,98 @@ body{background:var(--paper);color:var(--ink);font-weight:400}
   .hero-cta .hero-cta-ask{border:0;padding:0 4px;min-height:54px;color:var(--gold-d);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
   .hero-cta .hero-cta-ask:hover{background:transparent;color:var(--ink)}
 }
+
+/* ========== БІЛА СИСТЕМА (як у презентації TRUKHA 100): білий, тіффані, Playfair + Manrope ========== */
+:root{
+  --paper:#FFFFFF;--ink:#141717;--ink-2:#3c4242;--muted:#7c8584;
+  --line:rgba(20,23,23,.12);--line-inv:rgba(20,23,23,.12);
+  --tf:#78BFBD;--tf-d:#4A9895;--tf-l:#E6F3F2;--deep:#FFFFFF;--deep-2:#FFFFFF;
+  --gold:#78BFBD;--gold-d:#4A9895;--gold-l:#78BFBD;--gold-2:#78BFBD;
+  --blue:#4A9895;--blue-2:#141717;--blue-3:#78BFBD;--peri:#78BFBD;--rose:#78BFBD;--rose-2:#E6F3F2;--pink:#78BFBD;
+  --sky:#fff;--night:#141717;
+  --serif:"Playfair Display",Georgia,serif;--italic:var(--serif);--accent:var(--serif);--script:var(--serif);
+  --text:"Manrope",system-ui,sans-serif;
+}
+body{background:#fff;color:var(--ink)}
+::selection{background:var(--tf-l);color:var(--ink)}
+.eyebrow{color:var(--tf-d);border-top:1px solid var(--line);border-bottom:0;padding:14px 0 0;letter-spacing:.28em;font-weight:600}
+.display,.reels h2{font-weight:400;letter-spacing:-.015em;line-height:1.06}
+.display em,.reels h2 em,.contact .display em{font-weight:400;color:var(--tf);letter-spacing:-.01em}
+.btn-primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-primary:hover{background:var(--tf-d);color:#fff;border-color:var(--tf-d)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-light{background:var(--ink);color:#fff}
+.btn-light:hover{background:var(--tf-d);color:#fff}
+.btn-primary,.btn-ghost,.btn,.btn-light,.nav-cta,.dlg-form button{font-weight:600;letter-spacing:.22em}
+
+/* шапка */
+.nav,.nav.scrolled{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.nav-cta{background:var(--ink);color:#fff}
+.nav-cta:hover{background:var(--tf-d);color:#fff}
+.nav-links{font-weight:600}
+.nav-links a::after{height:1px;background:var(--tf)}
+.logo-mark{mix-blend-mode:multiply;background:transparent;border-radius:0}
+.logo b{font-family:var(--serif);font-weight:500;letter-spacing:.14em;font-size:19px}
+.logo i{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--tf) !important;font-size:19px}
+.menu-open .nav .logo-mark{mix-blend-mode:normal;filter:none}
+.mobile-menu{background:#fff}
+.mobile-menu a{color:var(--ink);font-weight:400}
+.menu-open .nav .logo,.menu-open .nav .logo i{color:var(--ink)}
+.menu-open .burger{background:var(--ink)}.menu-open .burger span{background:#fff}
+
+/* перший екран */
+.hero{background:#fff}
+.hd-wrap::after{background:linear-gradient(90deg,rgba(255,255,255,0),#fff 86%)}
+
+/* новорічний блок: був темно-зелений — тепер білий */
+.ny{background:#fff;color:var(--ink);border-top:1px solid var(--line)}
+.ny-snow{display:none}
+.ny .eyebrow,.ny-keys .eyebrow{color:var(--tf-d);border-top-color:var(--line)}
+.ny .display,.ny-keys-h{color:var(--ink);font-weight:400}
+.ny .display em,.ny-keys-h em{color:var(--tf);font-weight:400}
+.ny-lead,.ny-plus,.ny-dates{color:var(--ink-2)}
+.ny-lead{font-family:var(--sans);font-size:clamp(16px,1.25vw,18px);line-height:1.65}
+.ny-count{border-top:1px solid var(--line)}
+.ny-count-lbl{color:var(--tf-d)}
+.ny-u{background:#fff;box-shadow:none;border:1px solid var(--line)}
+.ny-u::after{background:var(--line)}
+.ny-clock .ny-u b{font-weight:400;color:var(--ink)}
+.ny-grid{background:var(--line);border-color:var(--line)}
+.ny-grid li{background:#fff}
+.ny-grid li:hover{background:var(--tf-l)}
+.ny-grid b{color:var(--ink);font-weight:500}
+.ny-grid span{color:var(--muted)}
+.ny-dates i{background:var(--tf)}
+.ny .btn-primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ny .btn-primary:hover{background:var(--tf-d);border-color:var(--tf-d)}
+.ny-ic{filter:grayscale(1) contrast(.9)}
+
+/* заявка і підвал: теж білі */
+.contact{background:#fff;color:var(--ink);border-top:1px solid var(--line)}
+.contact .eyebrow{color:var(--tf-d);border-top-color:var(--line)}
+.contact .display{color:var(--ink);font-weight:400}
+.contact .display em{color:var(--tf)}
+.contact-sub{color:var(--ink-2);font-family:var(--sans);font-size:clamp(16px,1.25vw,18px);line-height:1.65}
+.contact-oval{box-shadow:none}
+.links{border-top:1px solid var(--line)}
+.links a{border-color:var(--line) !important}
+.links a b{color:var(--ink);font-weight:400}
+.links a span{color:var(--tf-d)}
+.links a:hover{background:var(--tf-l)}
+.footer-word{color:rgba(120,191,189,.16);font-weight:400;letter-spacing:.02em}
+.foot{color:var(--muted);border-top-color:var(--line)}
+.contact .btn-light,.contact .btn-primary{background:var(--ink);color:#fff}
+
+/* фото-стрічка, зірки, відгуки */
+.strip,.about,.reviews,.stars,.reels{background:#fff}
+.strip-track img{filter:none}
+.strip-track figure:hover img{filter:none}
+.fab-bar .btn-ghost{background:#fff}
+.dlg{background:#fff}
+.hero-cta .hero-cta-ask{color:var(--tf-d);text-decoration-color:var(--tf)}
+.fab-bar .btn-primary{background:var(--ink) !important;color:#fff !important;border-color:var(--ink) !important}
+.fab-bar .btn-ghost{color:var(--ink) !important;border-color:var(--ink) !important}
+body,h1,h2,h3,.display,.links a b,.ny-u b{font-variant-numeric:lining-nums}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2323756E' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M43.6 24.2A15 15 0 1 0 43.6 43.8H47.4V34.6H37.6'/%3E%3Cellipse cx='32' cy='34' rx='28.5' ry='10.5' transform='rotate(-21 32 34)' stroke-width='2.4'/%3E%3C/g%3E%3Ccircle cx='58.4' cy='23.6' r='3.4' fill='%2323756E'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://gravity-moments.com.ua/">
@@ -1875,7 +1967,7 @@ body{background:var(--paper);color:var(--ink);font-weight:400}
   <span class="grain" aria-hidden="true"></span>
   <span class="intro-snow" aria-hidden="true"><i style="left:33.4%;--dx:-29px;animation-duration:8.7s;animation-delay:-5.7s;width:3.2px;height:3.2px"></i><i style="left:37.4%;--dx:-31px;animation-duration:8.0s;animation-delay:-4.1s;width:2.9px;height:2.9px"></i><i style="left:9.6%;--dx:22px;animation-duration:8.2s;animation-delay:-3.5s;width:2.0px;height:2.0px"></i><i style="left:24.0%;--dx:5px;animation-duration:12.5s;animation-delay:-11.8s;width:2.8px;height:2.8px"></i><i style="left:94.8%;--dx:-14px;animation-duration:7.9s;animation-delay:-6.8s;width:2.1px;height:2.1px"></i><i style="left:14.1%;--dx:-22px;animation-duration:10.0s;animation-delay:-8.2s;width:3.3px;height:3.3px"></i><i style="left:63.1%;--dx:-30px;animation-duration:10.5s;animation-delay:-5.8s;width:1.8px;height:1.8px"></i><i style="left:22.4%;--dx:-13px;animation-duration:12.9s;animation-delay:-5.5s;width:3.3px;height:3.3px"></i><i style="left:45.6%;--dx:14px;animation-duration:9.9s;animation-delay:-7.9s;width:2.3px;height:2.3px"></i><i style="left:57.0%;--dx:16px;animation-duration:11.7s;animation-delay:-10.2s;width:2.5px;height:2.5px"></i><i style="left:95.1%;--dx:17px;animation-duration:8.4s;animation-delay:-3.5s;width:2.1px;height:2.1px"></i><i style="left:49.0%;--dx:18px;animation-duration:7.8s;animation-delay:-5.2s;width:3.3px;height:3.3px"></i><i style="left:85.3%;--dx:6px;animation-duration:10.0s;animation-delay:-7.0s;width:3.3px;height:3.3px"></i><i style="left:45.9%;--dx:-2px;animation-duration:14.2s;animation-delay:-13.4s;width:3.5px;height:3.5px"></i><i style="left:8.7%;--dx:34px;animation-duration:13.1s;animation-delay:-8.5s;width:4.0px;height:4.0px"></i><i style="left:29.8%;--dx:-32px;animation-duration:10.6s;animation-delay:-7.1s;width:3.0px;height:3.0px"></i></span>
   <div class="intro-mark">
-    <img class="intro-logo" src="img/logo.webp" alt="Gravity Moments" width="512" height="512">
+    <img class="intro-logo" src="img/logo-g.webp" alt="Gravity Moments" width="512" height="512">
     <span class="intro-name"><b>Gravity</b><i>Moments</i></span>
     <span class="intro-rule"></span>
     <small>організація подій</small>
@@ -1884,7 +1976,7 @@ body{background:var(--paper);color:var(--ink);font-weight:400}
 
 <!-- NAV -->
 <header class="nav" id="nav">
-  <a href="#top" class="logo"><img class="logo-mark" src="img/logo.webp" alt="" width="460" height="460"><span class="logo-type"><b>Gravity</b><i>Moments</i><small>організація подій</small></span></a>
+  <a href="#top" class="logo"><img class="logo-mark" src="img/logo-g.webp" alt="" width="460" height="460"><span class="logo-type"><b>Gravity</b><i>Moments</i><small>організація подій</small></span></a>
   <nav class="nav-links">
     <a href="#ny">Корпоративи</a>
     <a href="#stars">Зірки</a>
@@ -1922,7 +2014,7 @@ body{background:var(--paper);color:var(--ink);font-weight:400}
 </defs></svg>
 <section class="hero" id="top">
   <div class="hero-crest" aria-hidden="true">
-    <img class="hero-crest-logo" src="img/logo.webp" alt="" width="460" height="460">
+    <img class="hero-crest-logo" src="img/logo-g.webp" alt="" width="460" height="460">
     <span class="hero-crest-name"><b>Gravity</b><i>Moments</i></span>
   </div>
   <div class="hero-bg" aria-hidden="true">
@@ -2298,7 +2390,7 @@ document.querySelectorAll('.ev').forEach(ev=>{
 });
 
 // photo strip (duplicated for seamless loop)
-const photos=['conf_17','table_01','stage_04','gala_06','px_ny_12','arch_19','champ_16','ball_07','table_09','stage_11','candle_11','table_05','reception_07','lux_14'];
+const photos=['bg_630','table_01','bg_299','bg_089','gala_06','bg_688','bg_733','champ_16','bg_618','bg_297','candle_11','bg_632','bg_686','bg_144'];
 const strip=document.getElementById('strip');
 strip.innerHTML=[...photos,...photos].map(p=>`<figure><img src="img/s/t_${p}.webp" alt="" loading="lazy"></figure>`).join('');
 
